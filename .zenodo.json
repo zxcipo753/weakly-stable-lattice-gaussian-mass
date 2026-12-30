@@ -1,0 +1,27 @@
+{
+  "title": "Gaussian mass on weakly stable lattices at logarithmic exponents and at the self-dual point",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For a weakly stable lattice of rank n, the Gaussian sum with weight exp(−a |x|²) is at most the corresponding sum on the cubic lattice if max(a, π²/a) ≥ 2.15 log n. Equality characterizes the cubic lattice up to isometry. For sufficiently large n the coefficient can be reduced to 1.626. The proof uses a midpoint of two independent representatives of the dual torus and a variational bound on an integral of logarithmic masses.</p><p>At the self-dual exponent, a pair of 2-neighbors of each positive-rank extremal even unimodular lattice has strictly larger mean mass. The cubic comparison holds with rigidity for integral unimodular gluings of full-rank root systems and for specified neighbors of the cubic lattice. A strict integral unimodular violation would transfer to arbitrarily large even unimodular lattices with positive linear squared minimum. A separate estimate gives strict comparison at every exponent in sufficiently large rank when both squared minima are at least 0.06605 times the rank.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "geometry of numbers",
+    "reverse Minkowski inequality",
+    "lattice theta series",
+    "Gaussian mass",
+    "unimodular lattices",
+    "spherical codes"
+  ]
+}

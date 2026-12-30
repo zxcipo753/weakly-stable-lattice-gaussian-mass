@@ -1,0 +1,1236 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.42in,textheight=9.05in,heightrounded]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Gaussian mass on weakly stable lattices at logarithmic exponents and at the self-dual point},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexpaper}[2]{\href{https://hexagonmath.org/#1#2}{Hexagon #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=7000
+\clubpenalty=7000
+\title{Gaussian mass on weakly stable lattices at\\ logarithmic exponents and at the self-dual point}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every lattice \(L\) of rank \(n\) whose nonzero sublattices have covolume at least one, we prove
+\(\sum_{x\in L}e^{-a|x|^2}\le(\sum_{j\in\Z}e^{-a j^2})^n\)
+when \(\max(a,\pi^2/a)\ge 2.15\log n\), with equality precisely for the cubic lattice up to isometry. In sufficiently large rank \(1.626\log n\) suffices. To pass below the coefficient \(\pi^2/6\) from the second moment of the cube, we estimate the gap between a negative log characteristic function and its quadratic upper bound at the midpoint of two independent representatives of the dual torus.
+At \(a=\pi\), each positive-rank extremal even unimodular lattice has a pair of Kneser \(2\)-neighbors with strictly larger mean mass. We also prove the comparison with rigidity for unimodular gluings of full-rank root systems and for certain neighbors of the cubic lattice with unbounded minimum. A strict violation among integral unimodular lattices would persist in arbitrarily large even unimodular lattices whose squared minimum grows at least linearly with the rank. We prove strict comparison at every exponent in sufficiently large rank \(n\) if the covolume is at least one and both primal and dual squared minima are at least \(0.06605n\).
+\end{abstract}
+
+\section{The comparison problem}
+A lattice is \emph{weakly stable} if every nonzero sublattice has covolume at least one in its span. A \emph{stable} lattice is weakly stable of covolume one. It is \emph{strictly stable} if all inequalities of ranks strictly between zero and the full rank are strict. We work in the Euclidean span, use determinants for covolumes, and take natural logarithms. Write
+\[
+ \Theta_L(a)=\sum_{x\in L}e^{-a|x|^2},\quad h_L(a)=\log\Theta_L(a),
+ \quad g(a)=\log\Theta_{\Z}(a),\quad a^\vee=\pi^2/a,\quad a>0.
+\]
+The sharp reverse Minkowski question asks whether every weakly stable lattice of rank \(n\) satisfies
+\begin{equation}\label{comparison}
+                       \Theta_L(a)\le \Theta_{\Z}(a)^n .
+\end{equation}
+The determinant conditions are necessary if one asks for the bound at every exponent in every section. At small \(a\) the leading term on a section of rank \(j\) is \((\pi/a)^{j/2}\) divided by its covolume. At the other end the first nonzero shell matters. For example, at \(a=C\log n\) with \(C>1\) the entire nonzero mass on the right is asymptotic to \(2n^{1-C}\). An absolute bound for the left side misses this scale.
+
+\subsection{Logarithmic exponents}
+\begin{theorem}\label{main}
+Let \(L\) be a weakly stable lattice of rank \(n\ge1\). Inequality \eqref{comparison} holds if
+\[
+                 \max(a,a^\vee)\ge 2.15\log n.
+\]
+If \(\log\log n\ge 22000\), it suffices that \(\max(a,a^\vee)\ge1.626\log n\). Equality in \eqref{comparison} in either range is equivalent to \(L\simeq\Z^n\).
+\end{theorem}
+
+Regev and Stephens-Davidowitz \cite[Theorem~1.6]{rs} proved \eqref{comparison} for \(\max(a,a^\vee)\ge(n+2)/2\). Wu and Peng \cite[Theorem~A]{wp} obtained \(13\log n\) in every rank and \(10.8\log n\) eventually, as well as every exponent through rank \(26\). Two further finite-dimensional results are relevant. Kosters \cite[Theorems~1.1 and~1.2]{kosters} treats every exponent through rank \(10\) and the central point through rank \(26\). Zhou \cite[Theorem~1]{zhou} treats positive definite precisions through rank \(75\). Our argument uses no finite-dimensional comparison as a base beyond the line.
+
+Let \(M(\Lambda)\) be mean squared distance to \(\Lambda\) on its torus with Haar probability. A bound \(2\pi^2 M(\Lambda)\le Bn\) for stable lattices gives
+\(h_L\le -B h_L'\). The cube has \(M(\Z^n)=n/12\), so this route to bounded log mass costs at least \((\pi^2/6)\log n-O(1)\). This is a limitation of that particular estimate. The argument in Sections~\ref{sec:couple} and~\ref{sec:integral} retains the error in quadratic support. Its convexity allows us to take a conditional expectation, and a parity identity allows us to do so at a midpoint. The conditional expectation reduces the contribution of each nonlinear odd Hermite degree by a factor of at least eight in squared norm. We use one lattice throughout the resulting shift in the exponent by maximizing a weighted integral.
+
+The cell construction and the argument with a Stein kernel draw on Laarhoven \cite[Sections~3 and~4]{count}, who studies counts and Riesz means. The transport estimates in Appendix~\ref{ap:cell} follow the work of Kipp and Milman \cite{km} and Laarhoven \cite[Section~6]{cover}. We prove all estimates needed for Theorem~\ref{main} from classical results. A stronger numerical input can be used separately.
+
+\begin{corollary}[Conditional on a second-moment bound]\label{conditional}
+Suppose \(2\pi^2 M(\Lambda)\le\pi e^{-0.623442}d\) for every stable lattice of every rank \(d\), as in \cite[Theorem~15]{cover}. Then Theorem~\ref{main} holds with \(2.083\log n\) in every rank and \(1.586\log n\) for \(\log\log n\ge110000\).
+\end{corollary}
+
+The numerical supplement in Appendix~\ref{ap:long} explains the independent interval calculation for this input. Both rank bounds are very large. The sufficient exponents still have logarithmic order in the general case.
+
+\subsection{The self-dual point}
+For the rest of the introduction put \(T(L)=\Theta_L(\pi)\), \(t=T(\Z)\) and \(\min L=\lambda_1(L)^2=\min_{0\ne x\in L}|x|^2\). For integral lattices we call \(|x|^2\) the norm. If \(L\) is integral unimodular, every Gram determinant is a positive integer for independent vectors, so \(L\) is stable and \(L=L^*\). A nonzero class \(v\in L/2L\) is \emph{admissible} if \(4\mid |v|^2\). Put
+\[
+ p_v=\frac{1}{T(L)}\sum_{\substack{x\in L\\(x,v)\ {\rm odd}}}e^{-\pi |x|^2}.
+\]
+The index-two sublattice of even pairings has two integral unimodular extensions \(L_+,L_-\) other than \(L\). These are Kneser \(2\)-neighbors of \(L\). Their mean mass exceeds \(T(L)\) precisely when \(p_v<1/4\).
+
+\begin{theorem}[Ascent along a pair of neighbors]\label{ascent}
+Let \(L\) be even unimodular of rank \(n=24k+8r>0\), \(r\in\{0,1,2\}\), and extremal, that is, \(\min L=2k+2\). Some admissible class has \(p_v<1/4\). This holds for every admissible class if \(r=0\) or if \(r=1\) and \(k\ne1\). In rank \(32\) it holds for every norm-four vector. In the two ranks below the last column is exact for every vector of norm eight.
+\[
+\begin{array}{ccc}
+\toprule
+n & \text{upper bound for all admissible classes}& p_v\ (|v|^2=8)\\
+\midrule
+48 & 4832/19467 &1606/6489\\
+72 &171343/685881&56906/228627\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+An increasing step may leave the extremal class. In particular Theorem~\ref{ascent} concerns a different question from the strict comparison for extremal even lattices at all exponents in Shi, Dai and Solé \cite[Theorem~3]{sds}. The difference is visible in rank \(32\), where the extremal lattices are local maxima for continuous shape changes at \(\pi\) \cite[Section~5.4]{heim}. Kominers \cite[Theorem~1]{sie} proves uniqueness of the degree-two series in ranks \(48,72,96\) under extremality. A degree-two coefficient counts pairs with prescribed Gram matrix, summed over the vectors in the first shell of the pair. We keep a particular first vector fixed and work at the two cusps of a genus-one modular curve.
+
+\begin{theorem}[Gluings and neighbors]\label{comparecentral}
+Let \(L\) be integral unimodular of rank \(n\). Then \(T(L)\le t^n\), with equality precisely for \(L\simeq\Z^n\), in each of the following cases.
+\begin{enumerate}
+\item The vectors of norms one and two span the real space. In particular this includes arbitrary integral unimodular gluings of a full-rank orthogonal sum of \(A,D,E\) root lattices.
+\item For a prime \(p\), both quotients of \(L\) and \(\Z^n\) by \(M=L\cap\Z^n\) are elementary abelian of order \(p^b\). The code \(C=pL\bmod p\) has \(d_p\) disjoint information sets, where
+\[
+                 d_2=4,\qquad d_3=6,\qquad d_p=2p+1\quad(p\ge5).
+\]
+An information set consists of \(b\) coordinates on which restriction gives an isomorphism \(C\to\F_p^b\). For \(p\ge5\) and \(b>0\) the inequality is strict.
+\end{enumerate}
+The conclusion also holds for every single \(2\)- or \(3\)-neighbor of the cubic lattice. Case (2) includes lattices of rank \(p^3\) and minimum at least \(\lfloor\sqrt p\rfloor+2\) for every prime \(p\ge101\).
+\end{theorem}
+
+Kominers \cite[Theorem~1.1]{kom} proved all exponents for integral unimodular lattices through rank \(32\) and for even ones of rank \(40\). The binary Construction~A case in \cite{binary} includes gluings of \(A_1\)'s. There is a further overlap in part (2). For \(p=2\), \(2\Z^n\subset L\subset\tfrac12\Z^n\), and \(2L\bmod4\) is a self-dual quaternary code with residue \(C\). Four disjoint information sets force each \(s\)-dimensional subcode to have support at least \(4s\), since its restriction to each set has dimension \(s\). Thus \cite[Theorem~6]{sds} already gives the binary inequality, even for higher genus. We give the equality analysis here and handle odd primes through a sampled two-variable theta sum.
+
+\begin{theorem}[Reduction to linear minimum]\label{amp}
+For any integral unimodular \(L\) of positive rank and any \(\eta>0\), there is \(c>0\) and there are even unimodular \(K_N\) of arbitrarily large ranks \(N\) such that
+\[
+ \min K_N\ge cN,\qquad \frac{\log T(K_N)}{N}>\frac{\log T(L)}{\rk L}-\eta.
+\]
+\end{theorem}
+
+The error \(\eta\) permits transfer of a strict violation. An exact tie can be lost. The constant \(c\) depends on \(L,\eta\), so estimates at one large fraction of the rank do not close this reduction.
+
+\begin{theorem}[Two large minima]\label{minima}
+Suppose \(\det Y\ge1\) and \(\min Y,\min Y^*\ge cN\) in rank \(N\). Write \(f_Y=N^{-1}h_Y\). With \(c_{\rm cap}\in(0.06604664693,0.06604664695)\) defined in \eqref{capdef},
+\[
+ c\ge c_{\rm cap}\quad\Longrightarrow\quad
+ \sup_{a>0}\big(f_Y(a)-g(a)\big)_+=o(1)
+\]
+uniformly as \(N\to\infty\). For any fixed \(c>c_{\rm cap}\), in particular for \(c\ge0.06605\), comparison is strict for all exponents once \(N\) is sufficiently large. For \(c\ge0.07316\) it is strict for all \(N\ge127\).
+
+Put \(c_1=1/(4\pi e^{2g(\pi)})\in(0.06741907514854,0.06741907514855)\). In every rank,
+\[
+ c>c_1\quad\Longrightarrow\quad
+ f_Y(a)-g(a)\le\frac1N\log\frac{c}{c-c_1}\qquad(a>0).
+\]
+This is less than \(2.546/N\) for \(c\ge0.07316\) and less than \(11.2/N\) for \(c\ge0.06742\).
+\end{theorem}
+
+No proper subdeterminant hypothesis enters Theorem~\ref{minima}. Existence in arbitrarily large ranks at these minimum fractions is a separate packing question.
+
+\section{Gaussian shifts and cell moments}\label{sec:cell}
+For a primitive section \(J=L\cap V\) spanning \(V\), the projected quotient \(Q=\operatorname{proj}_{V^\perp}L\) has determinant \(\det L/\det J\) by extending a basis. Its dual is \(L^*\cap V^\perp\). In particular duality preserves stability, and for a weakly stable \(L\) every orthogonal lattice quotient of \(L^*\) has covolume at most one.
+For any \(Y\) of rank \(N\), set \(v_Y=-f'_Y\). Poisson summation and differentiation give, for \(b=a^\vee\),
+\begin{equation}\label{dual}
+\begin{aligned}
+ f_{Y^*}(b)&= f_Y(a)+\tfrac12\log(a/\pi)+N^{-1}\log\det Y,\\
+ a v_Y(a)+b v_{Y^*}(b)&=1/2 .
+\end{aligned}
+\end{equation}
+Every Gaussian translate of \(J\) has mass at most \(\Theta_J(a)\), with equality only for a shift in \(J\), since all Fourier coefficients of the periodized Gaussian are positive. Thus
+\begin{equation}\label{split}
+ h_L(a)\le h_J(a)+h_Q(a)
+\end{equation}
+with equality only for an orthogonal splitting. Indeed every projected point must have a lift with zero component in \(V\). A section of determinant one in a stable lattice is called tight. Both factors at such a section are stable by lifting sublattices.
+
+\subsection{The error in quadratic support}
+
+Use the period lattice \(\Gamma=\sqrt{2}\,\pi L^*\). For \(X_s\) distributed with probabilities proportional to \(e^{-s|x|^2}\) on \(L\), let
+\[
+ C_s=\mathbb E X_s X_s^t,\qquad
+ \chi_s(y)=\mathbb E e^{i\sqrt2\langle X_s,y\rangle},\qquad
+ w_s(y)=-\log\chi_s(y).
+\]
+Here and below \(h=h_L\) when the lattice is fixed. Poisson summation writes \(\chi_s\) as a ratio of shifted to centered Gaussian sums on the dual, hence \(0<\chi_s\le1\). Also
+\begin{equation}\label{b3}
+\nabla^2 w_s(0)=2C_s,\quad -h'(s)=\tr C_s,\quad
+ 0\prec C_s\preceq I/(2s).
+\end{equation}
+For the last bound, completing the square in the moment generating function of \(X_s\) leaves a shifted Gaussian sum, at most its centered value by Poisson summation. Differentiate at zero.
+
+We recall the shift inequality of Regev and Stephens-Davidowitz \cite[Theorem~2.1]{shift}. Let \(Q(y)=\sum_{\lambda\in\Lambda}\exp(-|\lambda+y|_A^2)\), where \(A\) is positive definite. The sum and difference of two lattice indices have a common class modulo \(2\Lambda\). Thus
+\[
+ Q(u+v)Q(u-v)=\sum_{c\in\Lambda/2\Lambda} b_c(u)b_c(v),
+ \qquad b_c(u)=\sum_{z\in c+2\Lambda}e^{-2|u+z/2|_A^2}.
+\]
+In this formula \(c\) inside the sum denotes any representative. The squared norm of \(b(u)\) equals \(Q(2u)Q(0)\). Cauchy--Schwarz at \((x+y)/2,(x-y)/2\) gives
+\(Q(x+y)Q(x-y)Q(0)^2\ge Q(x)^2 Q(y)^2\).
+Apply this on the dual. We get
+\begin{equation}\label{b4}
+w_s(x+y)+w_s(x-y)\le 2w_s(x)+2w_s(y),\qquad \nabla^2 w_s(x)\preceq2C_s,
+\end{equation}
+the second assertion by differentiation in \(y\) at zero. In particular
+\begin{equation}\label{b5}
+0\le w_s(x)\le x^t C_s x,\qquad
+ |\nabla w_s(x)|^2\le4\|C_s\|_{\rm op}\,w_s(x).
+\end{equation}
+Indeed the upper Taylor paraboloid has nonnegative minimum. Haar probability \(\mu\) modulo \(\Gamma\) satisfies \(\int\chi_s\,d\mu=e^{-h(s)}\), so \(\int w_s\,d\mu\ge h(s)\).
+
+For \(G\) standard normal in the span and \(0<t<s\), the bound we need in the other direction is
+\begin{equation}\label{b6}
+\mathbb E w_s(\sqrt t G)\le\frac{h(s)-h(s+t)}{1-t/s}.
+\end{equation}
+Write \(D=w_s(\sqrt t G)\), \(f(\lambda)=\log\mathbb E e^{-\lambda D}\). The Gaussian logarithmic Sobolev inequality \cite{gross} and \eqref{b5} imply
+\[
+ \lambda f'(\lambda)-f(\lambda)
+ \le (t/s)\lambda^2\frac{\mathbb E D e^{-\lambda D}}{\mathbb E e^{-\lambda D}}
+ \le (t/s)\lambda^2\mathbb E D.
+\]
+The tilted mean is decreasing by differentiation. Integrate \((f(\lambda)/\lambda)'\) from zero to one and use \(f(1)=h(s+t)-h(s)\) by the Gaussian characteristic function. This proves \eqref{b6} with the indicated direction.
+
+\subsection{Choosing a metric}
+We use the following estimate for stable \(\Lambda\) of rank \(d\).
+\begin{equation}\label{b7}
+                       2\pi^2 M(\Lambda)\le B_*d,\qquad B_*<B .
+\end{equation}
+Appendix~\ref{ap:cell} proves the first row of Table~\ref{parameters}. The second row throughout the paper is conditional on the hypothesis of Corollary~\ref{conditional}.
+\begin{table}[ht]
+\centering
+\caption{Constants for the two comparisons. Here \(A_0>B e^{\pi/B}/(4\pi)\).}\label{parameters}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Cell estimate & \(B_*\)& \(B\) & \(A_0\) & \(C_0\) & \(t\) & \(K\)\\
+\midrule
+Short test & \(\pi e^{-0.599}\)&1.726&0.848&2.15&0.582&1.6255\\
+Conditional & \(\pi e^{-0.623442}\)&1.6842&0.866&2.083&0.568&1.5859\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For every weakly stable \(L\), \(\Gamma=\sqrt2\,\pi L^*\), and \(D\succ0\),
+
+\begin{equation}\label{b9}
+M(D^{1/2}\Gamma)\le B_*\tr D.
+\end{equation}
+We give the filtration argument of \cite[Section~4.3]{count}, allowing strict inequality of total volumes. Filter \(D^{1/2}L^*\) by taking a primitive section of least root covolume, of maximal rank in a tie, and repeating on its orthogonal quotient. Minima exist by discreteness of exterior powers. Each factor is a scaled stable lattice. Its scale, listed once per dimension, gives a nondecreasing list \(s_1,\ldots,s_n\), since lifting a section of the quotient multiplies covolumes. Mean cost is at most the sum of factor costs, by choosing a nearest representative in the quotient first and then using conditional Haar measure on the section.
+
+At a factor boundary the product of the last \(j\) scales is a quotient covolume. The corresponding quotient before the map has covolume at most one since its dual is a section of \(L\). The induced map on the quotient is a restriction followed by a projection, so its \(j\)-volume expansion is at most the product of the \(j\) largest singular values of \(D^{1/2}\). Between boundaries the upper partial log sums of the scales are linear, while those of the singular values are concave. Consequently \(\sum s_i^2\le\tr D\) by increasing convexity of \(x\mapsto e^{2x}\). Apply \eqref{b7} and scale by \(\sqrt2\,\pi\). This proves \eqref{b9}.
+
+Indeed, upper partial sums control the sum of the hinges \((x-u)_+\) by maximizing the partial sum minus its length times \(u\). Integrating against \(4e^{2u}\,du\) yields the stated exponential comparison.
+
+Average \eqref{b5} using the representative minimizing \(y^t C_s y\) in each class. From Haar averaging and \eqref{b9},
+\begin{equation}\label{pressure}
+ h_L(s)\le M(C_s^{1/2}\Gamma)\le B\tr C_s=-B h_L'(s).
+\end{equation}
+At \(s=\pi\), stable \(L\) and \(L^*\) have the same mass by \eqref{dual}, and at least one has \(v\le1/(4\pi)\). Integrating \eqref{pressure} forward on \(L\) now gives
+\begin{equation}\label{decay}
+ f_L(s)\le \frac{B}{4\pi}e^{(\pi-s)/B}\le A_0 e^{-s/B}\qquad(s\ge\pi).
+\end{equation}
+This extends to weakly stable inputs. Apply the same filtration directly to \(L\), center the fibers by \eqref{split}, and decrease each scale to one. The scales are at least one, and any strict decrease strictly increases the mass. If all scales equal one then \(L\) itself is stable.
+
+\subsection{Maxima and the equality case}\label{sec:max}
+In fixed rank, the stable locus modulo isometry is compact by Mahler's theorem, since the minimum is at least one and the subdeterminant conditions are closed. The theta series is continuous there by Gaussian domination. Near a strictly stable point all small determinant-preserving variations are allowed. Indeed in each exterior power only finitely many lattice vectors have length at most two, and sufficiently small variations cannot halve lengths in any of the finitely many powers.
+
+For later use fix \(a\ge\pi\) and a rank bound \(N\). It suffices to exclude a strictly stable maximum of at least cubic value in each rank \(2\le n\le N\). For a proper tight section, \eqref{split} and induction from rank one give comparison. Equality forces cubic factors and an orthogonal splitting. Duality gives the conclusion at \(a^\vee\) for stable lattices, and the scale argument after \eqref{decay} gives both conclusions for weak stability.
+
+\section{Exact comparison in every rank}\label{sec:finite}
+The next argument explains why the exponent in \eqref{decay} can be used for an exact comparison. At an interior shape maximum, sufficiently many independent directions have to contribute. Their covolume gives a lower bound on a geometric mean of the squared lengths.
+
+\subsection{Volume weighting}
+
+We follow \cite[Section~4]{wp}. Suppose a stable \(L\) of rank \(n\ge2\) locally maximizes mass at \(a>1\) among all lattices of determinant one. For \(x\ne0\) put \(R=|x|^2,\ U=x/\sqrt R\) and
+\[
+ \nu(x)=R e^{-aR}/\sum_{y\ne0}|y|^2 e^{-a|y|^2}\quad(x\ne0),\qquad
+ D=\mathbb E_\nu\log R.
+\]
+We claim
+\begin{equation}\label{a9}
+\begin{aligned}
+ \mathbb E_\nu UU^t&=I/n,\qquad
+ a\mathbb E_\nu R(U^tHU)^2\le\tr(H^2)/n
+                            \quad(H=H^t,\ \tr H=0),\\
+ a e^D&\le a\mathbb E_\nu R\le(n+2)/2,\\
+ D&\ge D_n(a)=-\frac{1}{n}\sum_{j=1}^n\log\big(j/n+(1-j/n)/a\big)\\
+ &\ge 1-\frac{\log a}{a-1}-\frac{\log a}{2n}.
+\end{aligned}
+\end{equation}
+
+To prove the first line vary the lattice by \(e^{sH/2}\). The first two derivatives of the squared length at zero are \(x^tHx\) and \(x^tH^2x\). The vanishing first variation gives isotropy and the nonpositive second variation gives the second inequality. Summing it over a trace-orthonormal basis of traceless symmetric matrices gives the second line by Jensen's inequality, since the squared norm of \(UU^t-I/n\) is \(1-1/n\) and the dimension is \((n-1)(n+2)/2\).
+
+For an orthogonal projection \(P\) of rank \(j\), let \(p=j/n\). Apply the first line with \(H=P-pI\) and drop \(R\ge1\) to obtain
+\[
+ \E_\nu |PU|^2=p,\qquad \E_\nu |PU|^4\le p(p+(1-p)/a).
+\]
+For \(n\) independent samples let \(V=\det[U_1,\ldots,U_n]^2\). Successively projecting off the preceding directions gives
+\[
+ \E V=n!/n^n,\qquad \frac{\E V^2}{\E V}
+       \le\prod_{j=1}^n(j/n+(1-j/n)/a).
+\]
+Indeed each independent prefix contributes the indicated conditional moments of the next squared residual. A dependent prefix contributes zero from then on. Weight this law by \(V/\E V\). Conditional on the first full vector, the first-moment recursion is unchanged. By permutation symmetry every vector retains law \(\nu\). On the new support \(V\prod_i R_i\ge1\) by the covolume condition, so
+\[
+ nD\ge \E_{\rm weighted}[-\log V]\ge-\log(\E V^2/\E V).
+\]
+The trapezoidal sum over \([0,1]\) for the convex function \(-\log(x+(1-x)/a)\) is an upper bound for its integral \(1-\log(a)/(a-1)\). Subtracting the endpoint correction proves the last line of \eqref{a9}.
+
+\subsection{Changing the exponent}
+Write \(F_L(s)=\Theta_L(s)-1\). Under \(\nu\), recovering \(F_L\) introduces the factor \(1/R\). We keep this factor in the change of exponent.
+\begin{lemma}\label{change}
+
+For \(d=a-b'\ge1\), \(b'>0\),
+\begin{equation}\label{a10}
+F_L(b')\ge F_L(a)\exp(d e^D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Only \(R\ge1\) and the definition of the size bias enter this step.
+
+Put \(R_0=e^D\ge1\). The function
+\[
+               \frac{e^{d(R-R_0)}-1}{R}-d\log(R/R_0)
+\]
+is minimized at \(R_0\) on \([1,\infty)\). Its derivative in \(\log R\) is
+\((d-1/R)(e^{d(R-R_0)}-1)\). Integrating its nonnegative value under \(\nu\) cancels the logarithmic term exactly. Multiplication by the normalizer of \(\nu\) proves \eqref{a10}. \end{proof}
+
+\subsection{Exclusion at the finite-rank cutoff}
+Fix a row of Table~\ref{parameters}.
+
+We exclude a local maximum as above of value at least \(e^{ng(a)}\) when \(a\ge\max(\pi,C_0\log n)\). For \(2\le n\le20\), set \(a_0=\pi\) for \(n\le4\) and \(a_0=C_0\log n\) otherwise. The verifier checks
+\[
+     (2a_0/(n+2))^n>\prod_{j=1}^n(j/n+(1-j/n)/a_0).
+\]
+This contradicts \eqref{a9} since \(D_n\) is nondecreasing.
+
+For \(n\ge21\), put \(t=\log n>3,\ a_0=C_0t\), and choose \(k=3\) for \(3\le t<4\), \(k=4\) for \(t\ge4\). Set
+\[
+\begin{gathered}
+ b'=B(t-\log k)\ge\pi,\qquad R(t)=a_0-b'=(C_0-B)t+B\log k>1,\\
+ z(t)=\log(C_0t)\left(\frac1{C_0t-1}+\frac{e^{-t}}2\right).
+\end{gathered}
+\]
+By \eqref{decay}, \(\log F_L(b')< kA_0\). In the other direction \(F_L(a)\ge2ne^{-a}\), so \eqref{a9} and \eqref{a10} imply
+\begin{equation}\label{a11}
+\log F_L(b')\ge\log2+(1-C_0)t+R(t)e^{1-z(t)}.
+\end{equation}
+Indeed, first freeze \(D\) at the lower bound \(D_n(a_0)\ge0\), then lower \(a\) to \(a_0\). The resulting expression is nondecreasing in the original \(a\).
+
+The function \(z\) decreases for \(t\ge3\), since \(\log x/(x-1)\) decreases for \(x>1\) and \(e^{-t}\log(C_0t)\) decreases here. On \([3,4]\) use 16 equal intervals \([x,y]\) with \(k=3\). In \eqref{a11} use \(y\) for the negative linear term and \(x\) for the product, whose two factors are increasing. For \(t\ge4\) use \(e^{-z}\ge1-z\). The difference from \(4A_0\) is bounded below by
+\[
+ K_0+\sigma t-P(t)\log(C_0t),
+\]
+where \(K_0=\log2+eB\log4-4A_0\), \(\sigma=1-C_0+e(C_0-B)>0\), and
+\[
+ P(t)=e R(t)\left((C_0t-1)^{-1}+e^{-t}/2\right).
+\]
+Both terms of \(P\) decrease, by differentiating \(R(t)/(C_0t-1)\) and \(R(t)e^{-t}\). On \([4,64]\) with mesh \(1/10\), use \(K_0+\sigma x-P(x)\log(C_0 y)\). For \(t\ge64\), write \(p=P(64)\) and minimize \(K_0+\sigma t-p\log(C_0t)\) over all positive \(t\). The minimum is \(K_0+p(1-\log(C_0p/\sigma))\). The least margins over the 617 tests exceed \(0.41109\) in the first row and \(0.12236\) in the conditional row. Thus \eqref{a11} contradicts \eqref{decay}.
+
+Section~\ref{sec:max} applies since the threshold \(C_0\log n\) is increasing. This proves the every-rank assertions.
+
+\section{A coupling for the dual torus}\label{sec:couple}
+The bound \eqref{pressure} forgets the error \(y^tC_s y-w_s(y)\). A Gaussian test will detect some of it. To use the test we first choose a representative whose covariance is controlled in all directions at once.
+
+\begin{lemma}\label{lift}
+
+For stable \(L\) there is a jointly sign-symmetric pair \((Y,G)\) with \(Y\) Haar modulo \(\Gamma\), \(G\) standard Gaussian,
+\begin{equation}\label{b8}
+\mathbb E YY^t=BI,\qquad \mathbb E YG^t=\sqrt B\,P,\qquad
+         0\prec P\preceq I,\qquad \tr P^{-2}\le16n/15.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+On \(\tr D=1\), maximize \(M(D^{1/2}\Gamma)+\epsilon\log\det D\). By \eqref{b9} the maximum is interior. Take \(Y_0\) uniform on the centrally symmetric convex fundamental cell minimizing \(y^tDy\) in each class. Differentiation of the mean minimum gives \(\mathbb E Y_0Y_0^t\) as derivative. Locally finitely many translates suffice on a bounded fundamental domain, and ties form a null set. Thus
+\[
+ \mathbb E Y_0Y_0^t+\epsilon D^{-1}=\eta I,\qquad
+ \eta=M(D^{1/2}\Gamma)+n\epsilon<B
+\]
+for small enough \(\epsilon\). Add independent Gaussian noise of covariance \(BI-\mathbb E Y_0Y_0^t\). The result \(Y\) is still uniform modulo \(\Gamma\) and has covariance \(BI\). Its density is smooth, positive, even and log-concave by the Prékopa theorem. The negative log has bounded Hessian, as follows by differentiating the Gaussian convolution and subtracting a conditional covariance from the Gaussian precision.
+
+First let \(X\) have a smooth even density with negative log Hessian between positive scalar bounds. By the normalization in Appendix~\ref{ap:position}, applied to \(g_0(x)=x-1\), there is \(A\succ0\) such that the Brenier map \(T\) from a standard Gaussian \(G\) to the law of \(AX\) satisfies \(\E DT=I\). Thus \(\E[T(G)G^t]=I\) by Gaussian integration by parts. In the coupling \(X=A^{-1}T(G)\) this gives \(\E XG^t=A^{-1}\).
+
+Write \(\tau=DT\). The transport estimate \eqref{bA3} with \(h_0(u)=u\) gives
+\[
+ 2(\mathbb E\tr\tau^2-n)\le \tfrac13\mathbb E\tr\tau^2.
+\]
+The map \(T\) is odd by uniqueness. Its first Gaussian chaos is \(G\), and all other degrees are at least three. The Gaussian derivative energy weights each degree by that degree. Consequently
+\begin{equation}\label{b10}
+\tr(A\Cov(X)A)
+ =\mathbb E|T|^2\le n+\tfrac13(\mathbb E\tr\tau^2-n)
+ \le16n/15.
+\end{equation}
+Apply this to the law of \(Y\) reweighted by \(e^{-\delta|y|^2}\) and normalized, then let \(\delta\downarrow0\). Covariances converge to \(BI\). Equation \eqref{b10} bounds the matrices \(A\), and their inverses are bounded by the cross-covariance identity \(\mathbb E XG^t=A^{-1}\). Take a convergent subsequence of matrices and joint laws, with moments converging by uniform Gaussian tails in each marginal. The joint sign symmetry persists. In the limit \(P=A^{-1}/\sqrt B\), with \(P\preceq I\) by covariance positivity. The last inequality in \eqref{b8} follows from \eqref{b10}. \end{proof}
+
+\subsection{Conditioning two lifts}
+
+Let \((Y_i,G_i)\) be independent copies of Lemma~\ref{lift}, and set
+\[
+ Z=(G_1+G_2)/\sqrt2,\qquad X=(Y_1+Y_2)/2,\qquad U=\mathbb E[X\mid Z].
+\]
+Write \(m=\tr P/n\), \(m_2=\tr P^2/n\), \(u=\sqrt{15/16}\), and \(d=0.98\). By \eqref{b8} and convexity \(m\ge u\). For \(c=\sqrt{2t/B}\),
+\begin{equation}\label{b11}
+\frac1n\mathbb E|U-\sqrt t Z|^2
+ \le\frac B2\left[m_2-2cm+c^2+\tfrac14(1-m_2)\right]
+ \le\frac B2\left[(u-c)^2+\tfrac1{64}+2(d-c)(m-u)\right].
+\end{equation}
+For the first bound, \(\mathbb E[Y_i\mid G_i]/\sqrt B\) is odd with linear component \(P G_i\). Its remaining squared norm in Gaussian \(L^2\) is at most \(n(1-m_2)\). Conditional expectation onto \(Z\) multiplies degree \(k\) by \(2^{-k/2}\) by the Hermite generating function. Indeed
+\[
+ \E\!\left[e^{\langle v,G_1\rangle-|v|^2/2}\mid Z\right]
+        =e^{\langle v,Z\rangle/\sqrt2-|v|^2/4}.
+\] The two conditional expectations are identical, so averaging preserves this factor. Degrees at least three contribute at most \(1/8\) of the original squared remainder. This reduction is why both copies are used.
+
+For the second bound, \(f(x)=3x^2/4-2dx\) satisfies, on \(0<x\le1\),
+\[
+ f(x)\le f(u)+u^3(d-3u/4)(x^{-2}-u^{-2}).
+\]
+Multiply the difference of right and left by \(x^2\) to get
+\((x-u)^2((d-3u/4)(2x+u)-3x^2/4)\). The second factor is concave and positive at both endpoints. Average on the spectrum and use \eqref{b8}. Notice also \(\mathbb E\langle U,Z\rangle/n=\sqrt{B/2}\,m\).
+
+\section{An integral of log masses}\label{sec:integral}
+\begin{proposition}\label{mass}
+With the constants of Table~\ref{parameters}, for every weakly stable lattice \(L\) of rank \(n\),
+\begin{equation}\label{b1}
+ h_L(s)\le 4n e^{-(s-100000)/K}\quad(s\ge100002),\qquad
+ h_L(100008+K\log n)<1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At a strictly stable maximum for one exponent, the covariance is scalar at that exponent. The heat shift in \eqref{b6} involves two exponents on the same lattice, so we take a maximum only after integration.
+
+Fix one row of Table~\ref{parameters} and put \(s_0=100000\), \(\omega(s)=e^{(s-s_0)/K}\) and \(\rho(s)=s\omega(s)\). Unmarked integrals in \(s\) are over \([s_0,\infty)\). Define
+\begin{equation}\label{b12}
+J=\int\omega h,\quad H=\int\rho h,\quad
+ V=\int\rho\tr C_s=s_0h(s_0)+H/K+J,\qquad
+ W(y)=\int\rho(s)w_s(y)\,ds.
+\end{equation}
+The identity for \(V\) is integration by parts. The distinction between the two weights matters. Differentiating \(J\) in a shape direction inserts a factor \(s\).
+
+Maximize \(J\) among stable lattices of rank \(n\). The maximum exists by Mahler compactness, continuity and the closed subdeterminant conditions. Indeed the minimum squared length is at least one and \(K>1\). Packing bounds the Gaussian series and the required derivatives by polynomials in \(s\) times \(e^{-s}\) in the tail, for fixed rank. The analogous local bounds with any fixed minimum squared length strictly greater than \(1/K\) suffice under small shape changes.
+
+At a strictly stable maximum all small determinant-preserving variations are admissible, by discreteness in each exterior power. Vary the lattice by \(e^{rD/2}\) for traceless symmetric \(D\). The derivative at zero is \(-\tr(D\int\rho C_s)\). Thus
+\[
+                 \int\rho C_s=(V/n)I.
+\]
+This also holds in rank one. By \eqref{b4}, the function
+\[
+                   F(y)=(V/n)|y|^2-W(y)
+\]
+is convex and satisfies
+\begin{equation}\label{b13}
+F(x+y)+F(x-y)\ge2F(x)+2F(y),\qquad
+ |\nabla W(y)|^2\le4(V/n)W(y).
+\end{equation}
+The gradient bound follows by minimizing the upper Taylor paraboloid for \(W\) after the matrix integration. Haar averaging and \eqref{b8} give \(\mathbb E F(Y)\le BV-H\). In \eqref{b13} put \(x=(Y_1+Y_2)/2\), \(y=(Y_1-Y_2)/2\). These have the same law, so with the notation of Section~\ref{sec:couple},
+\begin{equation}\label{b14}
+BV-H\ \ge\ 2\mathbb E F(X)\ \ge\ 2\mathbb E F(U).
+\end{equation}
+This is the step that uses both parity and the original subdeterminant information.
+
+Write \(p=\mathbb E W(\sqrt t Z)/(tV)\). By \eqref{b6},
+\begin{equation}\label{b15}
+0\le p\le p_*=\frac{K(1-e^{-t/K})}{t(1-t/s_0)}.
+\end{equation}
+Indeed \(h(s)-h(s+t)=\int_0^t\tr C_{s+r}\,dr\), and after changing variables \(v=s+r\), \(\rho(v-r)\le e^{-r/K}\rho(v)\) for \(v\ge s_0+r\). Positivity allows extending the inner integral down to \(s_0\).
+
+Use the supporting plane of \(F\) at \(\sqrt t Z\) in \eqref{b14}. The linear part from the quadratic has expectation determined by \(\mathbb E\langle U,Z\rangle\). For the other part use \eqref{b13}, Cauchy--Schwarz and \eqref{b11}. This gives
+\begin{equation}\label{b16}
+\begin{split}
+ B-H/V\ \ge\ &2t(1-p)+2\sqrt{2tB}\left[m-c
+      -\sqrt p\,\sqrt{(u-c)^2+1/64+2(d-c)(m-u)}\right].
+ \end{split}
+\end{equation}
+The error before dividing by \(V\) is bounded by
+\(2\sqrt{4(V/n)\mathbb E W(\sqrt t Z)}\,\sqrt{\mathbb E|U-\sqrt t Z|^2}\).
+For both rows \(p_*<1\), \(0<c<u<d\), and \(d-c<R=\sqrt{(u-c)^2+1/64}\). Hence the right side decreases in \(p\) and increases in \(m\ge u\). It is at least
+\begin{equation}\label{b17}
+G_*=2t(1-p_*)+2\sqrt{2tB}\big(u-c-\sqrt{p_*}\,R\big).
+\end{equation}
+
+If \(s_0 h(s_0)\le10^{-5}V\), then \eqref{b12} and \(J\le H/s_0\) imply
+\[
+                H/V\ge K(1-10^{-5})/(1+K/s_0).
+\]
+This contradicts \eqref{b16} by the following outward-rounded bounds. Here the last column gives a lower bound for the amount by which the two estimates would exceed \(B\).
+
+\[
+\begin{array}{@{}cccc@{}}
+\toprule
+ K & p_*< & G_*> & K(1-10^{-5})/(1+K/s_0)+G_*-B>\\
+\midrule
+ 1.6255&0.840565631&0.100815698&0.0002730\\
+ 1.5859&0.840521020&0.098403976&0.0000629\\
+\bottomrule
+\end{array}
+\]
+
+Thus \(V<10^5 s_0 h(s_0)\). At a single exponent \eqref{b5} and \eqref{b8} give \(h(s_0)\le B\tr C_{s_0}\le Bn/(2s_0)\), without assuming scalar covariance there. It follows that
+\begin{equation}\label{b18}
+J\le H/s_0\le KV/s_0 < 10^5 K B n/(2s_0)<2n.
+\end{equation}
+
+If the maximizing stable lattice has a proper tight section, saturate it to obtain a primitive section \(M\) of determinant one. Both \(M\) and the projected quotient \(Q\) are stable by lifting sections. Centering each Gaussian fibre by Poisson summation gives \(h_L\le h_M+h_Q\). Induction therefore gives \eqref{b18} in every rank. For a weakly stable lattice, the filtration in Section~\ref{sec:cell} applied directly to \(L\) has all scales at least one. Center the fibres successively and decrease every scale to one. This proves the same estimate.
+
+For \(s>s_0\), monotonicity gives \(J\ge K(e^{(s-s_0)/K}-1)h_L(s)\). This proves \eqref{b1} for \(s\ge s_0+2\), and \(h_L(s_0+8+K\log n)<1\) since \(K(e^{8/K}-1)>2\). \end{proof}
+
+\section{From bounded mass to the eventual cutoff}\label{sec:asymp}
+\begin{proposition}\label{asymp}
+For \(\ell=\log\log N\ge210\) put \(T=(\ell/2-2\log\ell)/(\pi e)\). Then comparison with rigidity holds in every rank at most \(N\) if
+\begin{equation}\label{b2}
+ \max(a,a^\vee)\ge \left(K+\frac{K-1}{T-1}\right)\log N+120010 .
+\end{equation}
+\end{proposition}
+Our use of the Stein identity follows the short-vector argument of \cite[Section~3]{count}. We apply it only below \(T\). This avoids any assumption about the upper tail under the size-biased law.
+
+Write \(s_0=100000\), \(N\) for the ambient rank, \(l=\log N\), \(\ell=\log l\), and put
+\[
+ T=(\ell/2-2\log\ell)/(\pi e),\qquad
+ a_0=(K+(K-1)/(T-1))l+120010,\qquad b=s_0+8+Kl .
+\]
+For \(\ell\ge210\), \(T\) increases from a value above 11 and \(a\ge a_0\) implies \(a-b>1\). We exclude a strictly stable maximum of at least cubic value at exponent \(a\) in any rank \(2\le k\le N\).
+
+\subsection{A strongly log-concave representative}
+At such a maximum in rank \(k\) we use \eqref{a9} with \(n=k\), writing \(D\) for a traceless test matrix below.
+
+In rank \(k\) put \(R=|x|^2,\ U=x/\sqrt R\) on \(x\ne0\). Let \(\nu\) assign probability proportional to \(R e^{-aR}\). Twice differentiating the mass under \(e^{rD/2}\), for traceless symmetric \(D\), yields
+\begin{equation}\label{b19}
+\mathbb E_\nu UU^t=I/k,\qquad
+ a\mathbb E_\nu R(U^tDU)^2\le\tr(D^2)/k.
+\end{equation}
+Sum over an orthonormal basis of traceless symmetric matrices. The projected squared norm of \(UU^t\) is \(1-1/k\), so \(2a\mathbb E_\nu R\le k+2\). In particular \(k\ge 2a-2\ge l\).
+
+Here we need an even lift \(Y'\) uniform modulo \(L^*\) with Poincaré constant \(\beta=e/(2\pi)\) and covariance at most \(\beta I\). The period lattice here is \(L^*\) itself. For completeness we recall the construction of \cite[Section~2]{wp}, following Letwin, Reis and Rothvoss \cite{lrr}. Set \(\Lambda=L^*\), \(\kappa=1/\beta\) and maximize over \(D\succeq0\)
+\[
+ \log\sum_{x\in\Lambda}\exp\left(-\tfrac12\sup_z
+  (2\langle x,z\rangle-z^tDz)\right)-\tfrac\kappa2\tr D.
+\]
+Each summand vanishes outside \(\operatorname{im}D\). Upper semicontinuity follows by Gaussian domination on bounded sets, and polynomial lattice counting gives coercivity of the negative objective. At \(D=I/\kappa\) Poisson gives a strictly positive objective (the zero Fourier term cancels the penalty and the others are positive) when \(\det\Lambda\le1\), so the image \(E\) of a maximizer is nonzero. Put \(A=(D|_E)^{-1}\), \(M=\Lambda\cap E\), and let \(C\) be the covariance on \(M\) at weights \(e^{-x^tAx/2}\). Variation on the fixed image gives \(ACA=\kappa I_E\), hence \(M\) spans \(E\).
+
+For \(q(y)=\sum_{x\in M}e^{-|x+y|_A^2/2}\), the density
+\(e^{-y^tAy/2}/(\det M\,q(y))\) periodizes to \(1/\det M\). By the shift inequality of Section~\ref{sec:cell} its negative log Hessian is at least \(A+\nabla^2\log q(0)=ACA\). Recurse on the projected quotient of \(\Lambda\), whose dual is a section of \(L\) and thus weakly stable. The independent orthogonal sum is uniform modulo the original lattice by testing its characters, first on \(M\) and then on the quotient. The Brascamp--Lieb variance inequality \cite{bl} for this strongly log-concave density proves the claimed Poincaré and covariance bounds.
+
+\subsection{Short directions at a maximum}
+
+For this lift put \(\beta_0=\mathbb E|Y'|^2/k\). The Poincaré inequality gives \(\operatorname{Var}|Y'|^2\le4\beta^2 k\). The functional \(\nabla f\mapsto\mathbb E Y'_i f(Y')\) has norm at most \(\sqrt{\beta\mathbb E (Y'_i)^2}\) by centering. Riesz representation on the closed span of gradients gives a matrix \(\tau\) with
+\[
+ \mathbb E[Y'f(Y')]=\mathbb E[\tau\nabla f(Y')],\qquad
+ \mathbb E\|\tau\|_{\rm HS}^2\le k\beta^2 .
+\]
+Cutoffs justify the linear-growth tests below. Use complex tests by linearity. For a unit vector \(u\), put
+\[
+ D_u=\mathbb E|u^t\tau u-\tr\tau/k|,\qquad
+ B_u=\mathbb E|(Y')^t\tau u|.
+\]
+Test first with \(e^{is\langle u,Y'\rangle}\) and then in row \(i\) with \(Y'_i e^{is\langle u,Y'\rangle}\), summing the latter over \(i\). Writing \(\phi_u(s)=\mathbb E e^{is\langle u,Y'\rangle}\), we obtain
+\[
+ |\phi'_u(s)+s\beta_0\phi_u(s)|\le s(D_u+2\beta/\sqrt k+s B_u/k)
+ \qquad(s\ge0).
+\]
+Indeed the second test replaces the trace paired with the character by \(|Y'|^2\) paired with it, with error at most \(sB_u\). For \(x\ne0\) in \(L\), uniformity gives \(\phi_U(2\pi\sqrt R)=0\). Integrate the differential inequality up to this endpoint with initial value one. The integrating kernel is at most one, while the free solution there is \(e^{-2\pi^2\beta_0 R}\).
+
+Use \eqref{b19} on the traceless symmetric part of \(\tau\), independently of \(U\), with \(R\ge1\). It yields \(\mathbb E_\nu D_U^2\le\beta^2/a\). Isotropy gives \(\mathbb E_\nu B_U\le\beta^{3/2}\sqrt k\) by Cauchy--Schwarz. Restrict the endpoint estimate to \(R\le T\) before averaging. Thus
+\begin{equation}\label{b20}
+\nu(R\le T)\le2\pi^2 T e^{\pi eT}
+ \left(\frac{\beta}{\sqrt a}+\frac{2\beta}{\sqrt k}
+                   +\frac{2\pi\sqrt T\,\beta^{3/2}}{\sqrt k}\right)
+ \le \frac{200 T^{3/2}}{\ell^2}\le \frac{200}{17^{3/2}\sqrt\ell}<1/2 .
+\end{equation}
+Here \(a,k\ge l=e^\ell\), \(\beta<1\), \(2\pi^2(3+2\pi)<200\), \(2\pi e>17\), and \(e^{\pi e T-\ell/2}=\ell^{-2}\).
+
+\subsection{Transfer}
+\begin{proof}[Proof of Proposition~\ref{asymp}]
+
+Write \(F_s=\Theta_L(s)-1\) in this subsection. The size bias gives
+\[
+ \frac{F_b}{F_a}=
+ \frac{\mathbb E_\nu(e^{(a-b)R}/R)}{\mathbb E_\nu(1/R)}
+ \ \ge\ \frac{e^{(a-b)T}}{2T}.
+\]
+This uses \eqref{b20}, \(R\ge1\) and monotonicity of \(e^{(a-b)R}/R\). A value at least cubic implies \(F_a\ge 2ke^{-a}\). To keep the positive \(\log k\) term on the needed scale, apply \eqref{b1} at the sharper exponent
+\[
+                  b_k=s_0+8+K\log k\le b.
+\]
+The transfer remains valid with \(b_k\) in place of \(b\). Since \(1-KT<0\), replacing \(\log k\) by the larger \(l\) gives a lower bound. Since \(T>1\), we can also lower \(a\) to \(a_0\). We get
+\[
+ \log F_{b_k}\ge\log k-a+(a-b_k)T-\log T
+ \ge 120010(T-1)-(s_0+8)T-\log T>1 .
+\]
+The coefficient of \(l\) cancels, and the final expression increases for \(T\ge11\). Thus \(F_{b_k}>e\), contradicting \eqref{b1}. Induction and the equality argument in Section~\ref{sec:max} prove the proposition.
+\end{proof}
+After division by \(\log N\) the right side of \eqref{b2} decreases with \(\ell\) on this range. At \(\ell=625\) the first row gives a coefficient below \(1.6444<\pi^2/6\), and at \(22000\) it gives less than \(1.625987\). The conditional row gives coefficients below \(1.6444,1.60,1.585992\) at \(\ell=210,768,110000\), respectively. Taking \(N=n\) finishes Theorem~\ref{main} and Corollary~\ref{conditional}.
+
+\section{Kneser neighbors at the self-dual point}\label{sec:asc}
+In this and the next three sections \(T(L)=\Theta_L(\pi)\), \(t=\Theta_{\Z}(\pi)\), and norm denotes squared length. For \(L+y\) we use the same notation for the sum over the translate. The shape argument no longer excludes an interior maximum at this exponent. We first change the lattice while keeping an index-two sublattice fixed.
+
+\subsection{The three extensions}
+
+Let \(L=L^*\), \(v\in L\setminus 2L\), \(4\mid |v|^2\), and \(M=\{x\in L:(x,v)\in2\mathbb Z\}\). Nondegeneracy modulo two gives \([L:M]=2\). If \(u\in L\setminus M\), the discriminant group \(M^*/M\) is generated by \(u,v/2\) modulo \(M\). Each has order two and integral norm, and the pairing between them is \(1/2\bmod\mathbb Z\). Thus all three lines yield integral unimodular lattices. Here isotropy concerns the discriminant \emph{bilinear} form. For even \(L\) exactly one of the other lattices is odd.
+
+Denote the two alternatives by \(L_+,L_-\), and put \(G_v=T(L+v/2)\). Poisson summation gives \(T(M^*)=2T(M)\) and
+\[
+ G_v=\sum_{x\in L}(-1)^{(x,v)}e^{-\pi |x|^2}=2T(M)-T(L).
+\]
+Counting the four cosets gives \(T(L)+T(L_+)+T(L_-)=4T(M)\). Consequently
+\begin{equation}\label{c1}
+\frac{T(L_+)+T(L_-)}2-T(L)
+ =G_v-\frac{T(L)}2=T(L)(1/2-2p_v).
+\end{equation}
+One can lift every nonzero class to a primitive vector using zero-one coordinates in a lattice basis. Changing a lift preserves the pair of neighbors as an unordered pair. If \(|v|^2=4\), the extension containing \(v/2\) splits off a unit, and the reflection in \(v^\perp\) sends \(L\) onto the other extension. Indeed the reflection sends \(u\) to \(u-v/2\) modulo \(M\). No evenness was needed in \eqref{c1}. For \(L=L_1\perp L_2\), the probability at \((v_1,0)\) is exactly that at \(v_1\) on \(L_1\). Hence there is no rank beyond which ascent always fails, even if one restricts to even lattices by adjoining copies of \(E_8\).
+
+\subsection{Two cusp expansions}
+Fix an extremal even unimodular lattice as in Theorem~\ref{ascent}. The gap before the first nonzero term of its theta series fixes one part of a Laurent polynomial. The other cusp introduces the translate by \(v/2\), whose unknown multiplicities will have a favorable sign. We use the classical transformation laws and the valence formula in the conventions of \cite{mod,cs}.
+
+Use \(Q=e^{2\pi i\tau}\), \(q=e^{\pi i\tau}\), \(P(Q)=\prod_{j\ge1}(1-Q^j)\), \(D=P^{-24}\), \(\Delta=Q/D\), and
+\[
+ u=Q\prod_{j\ge1}(1+Q^j)^{24},\quad
+ A=Q u'/u=1+24\sum_{j\ge1}\sigma_{\rm odd}(j)Q^j,\quad
+ B=P(Q)^{16}/P(Q^2)^8 .
+\]
+Here \(\sigma_{\rm odd}\) sums the odd divisors, and primes on power series denote differentiation in their series variable. We write \(\vartheta_j\) for the Jacobi theta constants with nome \(q\). At \(\tau=i\) inversion and the quartic identity give
+\[
+ \vartheta_2=\vartheta_4=2^{-1/4}t,\quad
+ E_4(i)=3t^8/4,\qquad \Delta(i)=t^{24}/4096,
+\]
+using \(2E_4=\sum_{j=2}^4\vartheta_j^8\) and \(256\Delta=(\vartheta_2\vartheta_3\vartheta_4)^8\). Set \(F=\Delta^k B^r\). Write \(G(\tau)=\sum_{x\in L}(-1)^{(x,v)}q^{|x|^2}\), \(f(\tau)=\sum_{x\in L+v/2}q^{|x|^2}\), and \(\theta=\theta_L\) for the untwisted series. Their values at \(i\) are used in \eqref{c1}.
+
+We recall the modular details to specify the information used about the coset. At weight \(n/2\), the slash operator for \(S:\tau\mapsto-1/\tau\) interchanges \(G,f\) by Poisson summation. The phase is one since \(8\mid n\). Also \(G|T=G,\ f|T^2=f\), for translation \(T\) by one. Thus \(G\) is modular on \(\Gamma_0(2)\), generated modulo sign by \(T,ST^2S\). The eta quotient \(u=\Delta(2\tau)/\Delta(\tau)\) has a simple zero at infinity, a simple pole at zero and no others. In particular it is a coordinate on the compact curve. The eta transformation and the Jacobi products give
+\[
+ u(S\tau)=1/(4096u(q)),\quad
+ B|_4 S=16q P(q^2)^{16}/P(q)^8,\quad u(i)=1/512 .
+\]
+In \(u(q)\) and similar expressions the argument is the series variable. Equivalently \(B=\vartheta_3^4\vartheta_4^4\) with nome \(q\), and \(B|_4 S=\vartheta_3^4\vartheta_2^4\), so \(B\) is modular on this group. We use \(A^2=B(1+64u)\). Indeed \(A\) is a logarithmic derivative of a modular function and \(A^2,B,Bu\) are holomorphic of weight four at level two. Their constant and linear terms give the identity by the valence formula. The Jacobi products also give \(u=\vartheta_2^8/(256\vartheta_3^4\vartheta_4^4)\), which yields the stated value at \(i\).
+
+Since \(F\) has no upper half-plane zeros, \(G/F\) is a Laurent polynomial in \(u\). Its powers run from \(-k\) to \(m=2k+r\). At infinity \(G=1+O(Q^{k+1})\). At zero use \(f/(F|S)\). Extracting the nonpositive powers at infinity and the strictly positive powers at zero gives
+\[
+ \frac{G(i)}{F(i)}=X+Y(f),\quad \frac{\theta(i)}{F(i)}=X+Y(1),
+\]
+\begin{equation}\label{c3}
+\begin{split}
+ X&=[Q^k]D^k B^{-r}\frac{A}{1-512u},\\
+ Y(f)&=16^{-r}[q^m] f(q) D(q^2)^k
+       \frac{P(q)^{8r}}{P(q^2)^{16r}} A(q)
+       \frac{8u(q)}{1-8u(q)} .
+\end{split}
+\end{equation}
+Indeed the coefficient of \(u^{-j}\) is the constant term after multiplying by \(u^j A\), by the change of variable in the residue. At the other cusp put \(v_0=u(q)\), so \(u(S\tau)=1/(4096v_0)\) and \(v_0=1/8\) at \(i\). A power \(u^j\) with \(j>0\) becomes \((4096v_0)^{-j}\). Its contribution at \(i\) is therefore obtained by multiplying \(f/(F|S)\) by \((8v_0)^j A(q)\) and taking the constant term in \(q\). Summing over \(j\ge1\) gives the last factor of \(Y\). The untwisted series at that cusp is \(1+O(q^{2k+2})\), which suffices even when \(m=2k+2\), because the last factor has order one. Every coefficient multiplying \(f\) in \(Y\) is nonnegative. In the summand indexed by \(j\ge1\) the remaining product, apart from \(8^j q^j A(q)D(q^2)^k\), is \(P(q^2)^{-8r}\prod_{\ell\ge1}(1+q^\ell)^{24j-8r}\). In particular every term of \(f\) of degree below \(m\) contributes strictly.
+
+For clarity, the difference between the two universal terms is
+\begin{equation}\label{c4}
+X-Y(1)=[Q^k]D^k
+ \begin{cases}
+ 2A-B/A,&r=0,\\
+ 1/(2A),&r=1,\\
+ -1/(4BA),&r=2 .
+ \end{cases}
+\end{equation}
+To check the subtraction put \(x=\vartheta_4(q)^4/\vartheta_2(q)^4\). The Jacobi products give
+\(x(-q)=-1-x,\ u(Q)=1/(256x(x+1)),\ u(q)=(x+1)/(16x^2)\) and \(B/(B|S)=x\). Logarithmic differentiation gives \(A(q)/A(Q)=2(x+2)/(2x+1)\). After taking even parts and removing \(D^k B^{-r} A\), the expression is
+\[
+ \frac{x(x+1)}{x(x+1)-2}-Z_r(x)-Z_r(-1-x),\qquad
+ Z_r(x)=\frac{x+2}{2x+1}\frac{x+1}{2x^2-x-1}x^r .
+\]
+For \(r=0,1,2\) these are \(1+(2x+1)^{-2},\,2x(x+1)/(2x+1)^2,\,-x(x+1)/(2x+1)^2\). This proves \eqref{c4}.
+
+To control the division by \(A\), let \(1/A(-Q)=\sum b_j Q^j\). Then \(b_0=1\) and \(21b_{j-1}\le b_j\le24b_{j-1}\) for \(j\ge1\). In the recurrence the leading term is \(24b_{j-1}\). For the lower bound discard the positive corrections. The absolute negative corrections divided by \(24b_{j-1}\) are bounded by \(1/21+\sum_{\ell\ge4,\ {\rm even}}\ell^2/21^{\ell-1}<1/8\). For the upper bound at \(j\ge2\) retain the negative term \(-24b_{j-2}\), and bound the positive ones by \(24 b_{j-2}\sum_{\ell\ge3,\ {\rm odd}}\ell^2/21^{\ell-2}<24 b_{j-2}\). This proves both by induction.
+
+The successive coefficient ratios through degree \(k\) of a series \((1-Q)^{-s}\) times a nonnegative series with positive constant are at least \((s+k-1)/k\) for integer \(s\ge1\), by convolution. For \(D^k\) this is \(25-1/k\). Thus \([Q^k]D^k/A\) is positive for \(k>1\) by grouping consecutive terms of the alternating sum, zero at \(k=1\) and one at \(k=0\). For \(D^k B\) the bound is \(25-17/k\), at least 24 for \(k\ge17\). Then
+\([Q^k]D^k B/A\le[Q^k]D^k B\le[Q^k]D^k\), since at every Euler factor the exponent in the denominator has decreased. This proves strict positivity of the first line of \eqref{c4} for \(k\ge17\). The remaining coefficients are positive by direct integer convolution for \(1\le k\le16\).
+
+As \(2G(i)-\theta(i)=F(i)(X-Y(1)+2Y(f))\), this proves the uniform assertions in the first two residue classes. In rank 32 a norm-four vector gives a term of degree one in \(f\), below \(m=3\). This proves strict average ascent in that direction even for a strict local maximum under continuous shape changes.
+
+For these coefficient checks one may form any product \(P(Q)^{-a}P(Q^2)^{-b}=\sum h_j Q^j\) starting at \(h_0=1\) by
+\begin{equation}\label{rec}
+ jh_j=\sum_{l=1}^j\big(a\sigma_1(l)+2b\sigma_1(l/2)\big)h_{j-l}.
+\end{equation}
+Here \(\sigma_\nu(l)=\sum_{d\mid l}d^\nu\) for positive integers, and it is zero otherwise. This follows by taking the logarithmic derivative.
+
+\subsection{The boundary in rank 32}
+
+The zero in the second line of \eqref{c4} at \(k=1\) is attained. Index the coordinates by \(\mathbb F_2^5\), let \(C\) be the evaluation code of square-free polynomials of degree at most two, and put
+\[
+\begin{gathered}
+ N=\{z/\sqrt2:z\in\mathbb Z^{32},\ z\bmod2\in C\},\\
+ N_0=\{z/\sqrt2\in N:\textstyle\sum z_i\equiv0\bmod4\},\qquad
+ L=N_0+\mathbb Z\,\frac{\mathbf{1}}{2\sqrt2}.
+\end{gathered}
+\]
+The 16 monomials are independent by uniqueness of Boolean polynomial representation. Products have degree below five, hence even evaluation sum. Thus \(C\) is self-dual and is doubly even by generator weights and orthogonality. A nonzero polynomial of degree at most \(d\) in \(m\) binary variables has weight at least \(2^{m-d}\) for \(d\le m\). Indeed split off the last variable, using the nonzero difference of the slices when they differ and twice one slice otherwise. In particular \(C\) has minimum eight. Thus \(N\) is even unimodular with only the coordinate roots. The index-two section \(N_0\) removes them. The added half-vector pairs integrally with this section, has norm four, doubles into the section, and all points in its coset have norm at least four. Hence \(L\) is extremal even unimodular.
+
+Split the coordinates into the two affine halves \(H_0,H_1\) according to the last variable. Take \(v=z/\sqrt2\). Put two 2's and fourteen zeros on \(H_0\), and two \(-1\)'s and fourteen 1's on \(H_1\). The reduction is the last coordinate function, the sum is 16 and the norm of \(v\) is 12. Every representative of \(v+2L\) in raw integer coordinates has form \(z+2x\) or \(z-\mathbf{1}+2x\), with \(x/\sqrt2\in N_0\). There are sixteen odd entries in either case. In the first case all even entries could vanish only if \(x\bmod2\) restricted to \(H_0\) had weight two. In the second case the same obstruction occurs on \(H_1\). Both restrictions belong to the degree-two code on four variables, of minimum four. Thus each representative has norm strictly greater than eight. The whole class has norms divisible by four, so the minimum is 12. It follows that \(f\) starts at degree three, \(Y(f)=0\) and \(p_v=1/4\) exactly. In fact both new masses equal the original mass. The other even extension has no roots, since the common section has none and the new translate starts at norm three. Its rank-32 series is therefore the same by the ordinary modular basis. The average identity then gives the same central mass for the odd extension.
+
+\subsection{The exact fractions in ranks 48 and 72}
+
+For \(k=2,3\) and \(r=0\), the constant terms at the two cusps must agree. Thus
+\[
+ [q^{2k}]f(q)D(q^2)^k A(q)=[Q^k]D^k A.
+\]
+For \(v\) of norm eight, \(f\) contains \(\pm v/2\) of norm two. Distinct vectors in this coset up to sign have sum and difference nonzero in \(L\), hence their norms add to at least \(2k+2\). Thus these are the only vectors of norm two and all other terms start in degree \(2k\). The displayed constraint gives coefficients 2256 and 127800 in that degree, respectively. The differences \eqref{c4} are 4448 and 260608, and \(\Delta(i)/t^{24}=1/4096\). Substitution in \eqref{c3} gives the table in Theorem~\ref{ascent}, using \(Y(f)\ge0\) for the uniform bounds. The ordinary modular basis \(E_4^{3k+r-3j}\Delta^j\) determines \(\theta\) by its first \(k+1\) terms and gives \(39\,007\,332\,000\) and \(6\,218\,175\,600\) norm-eight vectors respectively. The vectors of norm eight in these two ranks are necessarily primitive. Appendix~\ref{ap:checks} describes a second calculation with the odd neighbor and its shadow.
+
+\subsection{Ranks congruent to sixteen modulo twenty-four}
+
+The last sign in \eqref{c4} prevents the same argument. We use a quantitative bound on the absolute central mass. In this section \(n=24k+16\), \(k\ge1\).
+
+\begin{lemma}\label{gap} For the extremal series in this rank,
+\begin{equation}\label{c5}
+T(L)<2-4\,2^{-n/2}.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof} Write \(Q_0=e^{-2\pi}\). With \(E_4,E_6\) the normalized Eisenstein series,
+\begin{equation}\label{c6}
+T(L)=\Delta(i)^k E_4(i)^2[Q^k]D(Q)^k/E_6(Q).
+\end{equation}
+Indeed \(\theta_L/(\Delta^k E_4^2)\) is a polynomial in \(j=E_4^3/\Delta\), by the level-one modular form basis. Extract its terms down to the constant in the coordinate \(1/j\), as in \eqref{c3}. The logarithmic derivative is \(E_6/E_4\), the evaluation point has \(j(i)=1728\), and \(1-1728/j=E_6^2/E_4^3\). These give \eqref{c6}. For \(1\le k<100\) the verifier computes the integer coefficient by convolution, uses \(E_4(i)/t^8=3/4\) and checks \eqref{c5} using a rational upper bound for \(t\) rounded upwards after every multiplication.
+
+Here are details for the remaining ray. Let \(s\) solve \(24\sum_{j\ge1}\sigma_1(j)s^j=1\). Enlarge the coefficient contour in \eqref{c6} to radius \(s\). The only crossed zero of \(E_6\) is \(Q_0\), by the level-one valence formula. The other images of \(i\) in a translation strip have height at most \(1/2\). Since \(Q_0 E_6'(Q_0)=-E_4(i)^2/2\), the residue gives 2, with the remaining integral
+\begin{equation}\label{c7}
+T(L)-2=\frac{E_4(i)^2}{2\pi}
+  \left(\frac{\Delta(i)D(s)}s\right)^k
+  \int_{-\pi}^{\pi}\frac{(D(se^{iu})/D(s))^k e^{-iku}}{E_6(se^{iu})}\,du .
+\end{equation}
+We give numerical margins for the sign so that no asymptotic approximation of a coefficient is needed. Put \(b_j=24\sigma_1(j)s^j\). The rational checks give
+\[
+\begin{gathered}
+ .03727681<s<.03727682,\qquad
+ \sum j b_j<1.12,\qquad \sum j^2 b_j<1.35,\\
+ 48<-E_6(s)<49,\qquad 504\sum j\sigma_5(j)s^j<89 .
+\end{gathered}
+\]
+Also \(|E_6(se^{iu})|>1\) throughout. To check this, truncate after degree three at the left endpoint \(s_0\). The squared modulus is a cubic in \(x=(1+\cos u)/2\). All four Bernstein coefficients exceed 9. Moving to \(s\) costs under .001 in modulus and restoring the tail costs under 1.2. In these estimates the series are summed through 24, with \(\sigma_a(j)\le j^{a+1}\) and a geometric majorant of ratio \(1/10\) thereafter.
+
+The numerator of the integrand in \eqref{c7} has logarithm \(k\sum (b_j/j)(e^{iju}-1-iju)\). Its argument in this branch is bounded by \(1.35k|u|^3/6\). Its modulus is at least \(e^{-.56ku^2}\) and at most \(e^{-24ks(1-\cos u)}\). The argument of \(-E_6(se^{iu})\) has magnitude at most \(\arcsin(89|u|/48)\) when the argument of the arcsine is below one. Consequently the \emph{negative} integrand has positive real part for \(|u|\le3.1/\sqrt{k}\), since \(.63+1.35(3.1)^3/60<\pi/2\). On \(|u|\le1/\sqrt{k}\) its argument is under .22. Since
+\[
+ |E_6(se^{iu})|\le 1+504\sum_{j\ge1}\sigma_5(j)s^j
+ =2-E_6(s)<51,
+\]
+the integral of its real part on this smaller interval is at least \(2e^{-.56}\cos(.22)/(51\sqrt{k})>.021/\sqrt{k}\). For \(3.1/\sqrt{k}\le |u|\le1\), the modulus is at most \(e^{-.4ku^2}\) using \(1-\cos u\ge11u^2/24\). Both tails there integrate to less than \(.018/\sqrt{k}\) by the elementary Gaussian tail bound. The rest is at most \(2\pi e^{-.4k}<10^{-12}/\sqrt{k}\). The integral in \eqref{c7} is real by reflection. We obtain
+\[
+ 2-T(L)>10^{-4}\,24^{-k}/\sqrt{k}
+\]
+since \(E_4(i)>1\) and \(\Delta(i)D(s)/s=(Q_0/s)D(s)/D(Q_0)>1/24\). This implies \eqref{c5} at 100 and the ratio to the required gap increases thereafter. \end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ascent}]
+
+For the binary quadratic form \(v\mapsto |v|^2/2\bmod 2\), put \(a=2^{n/2}\). Its character sum is \(a\) by modularity. Indeed at \(\tau=1/2+i\epsilon\) the limit of \(\epsilon^{n/2}\theta_L(\tau)\) is the sign sum divided by \(2^n\), by Poisson summation on the cosets of \(2L\). Also \(\tau=w/(2w+1)\) with \(w=-1/2+i/(4\epsilon)\). Modularity gives the same limit as \(2^{-n/2}\), since \(8\mid n\). The indicator of singularity is half the sum of the constant character and the sign of the quadratic form. Completing the square shows that a nontrivial character averages to at least \(-1/(a-1)\) over the nonzero singular classes. Indeed the numerator is at least \(-a/2-1\) and the denominator is \((a^2+a-2)/2\). By \eqref{c1} the average of \(G_v\) is at least \(1-(T(L)-1)/(a-1)>T(L)/2\) by \eqref{c5}. This gives an admissible class with strict ascent.
+
+In rank 16 the theta series \(E_4^2\) gives 480 roots. The simply laced root counts force \(D_{16}\) or \(E_8^2\) as the root system. In the first case choose \(v=(1,1,1,1,0,\ldots,0)\). The translate has at least eight norm-one vectors by the even sign changes on the four coordinates. In the second case use such a vector in a \(D_8\) subsystem of one \(E_8\). Equation \eqref{c4} gives \(-1/4\) while \(2Y(f)\ge 2\cdot8\cdot8/256=1/2\). In contrast, for \(D_{16}^+\) take \(v=(1/2)^{16}\). In its translate the only norm-one vectors are \(\pm v/2\), as is seen by minimizing in the two cosets of \(D_{16}\). Thus \(2Y(f)=1/8\), and average ascent fails at this direction.
+
+\end{proof}
+
+\section{Gluing root systems}\label{sec:ade}
+We turn to the first assertion of Theorem~\ref{comparecentral}. The gluing group need not be a vector space. To use Cauchy--Schwarz in both directions we must allow for integral extensions internal to a single component.
+
+Let \(R=\mathop{\perp}_i R_i\subseteq L\) be full rank, where all \(R_i\) are integral. Write \(D_i=R_i^*/R_i\), with the usual pairing modulo one. Then \(C=L/R\) equals its orthogonal complement in \(\bigoplus D_i\). Define
+\[
+ w_i(c)=T(R_i+c)/t^{\mathrm{rk}R_i},\qquad
+ B_i(J)^2=\sum_{c\in J^\perp/J}\left(\sum_{j\in J}w_i(c+j)\right)^2
+\]
+for each subgroup \(J\subseteq J^\perp\) in \(D_i\). The latter quantity is the squared Euclidean norm of the normalized translate masses of the integral overlattice \(R_i+J\) on its discriminant group.
+
+\begin{lemma}[Gluing]\label{glue} Order the blocks. Let \(H_i\) be the projection on block \(i\) of the words of \(C\) zero on all earlier blocks. Put \(J_i=H_i\cap H_i^\perp\). Then
+\begin{equation}\label{c8}
+T(L)/t^n\ \le\ \prod_i B_i(J_i).
+\end{equation}
+Equality requires that every element of \(J_i\), supported on block \(i\) alone, belong to \(C\).
+
+\end{lemma}
+
+\begin{proof} Fix a block and drop the index. The subgroup obtained by reversing the order is \(K=H^\perp\). To see this, annihilate \(C\cap\{\text{earlier coordinates zero}\}\). Its annihilator is \(C+\{\text{words supported earlier}\}\), by finite duality and \(C=C^\perp\). Restriction to the block gives precisely the assertion. Thus \(H+K=J^\perp\). Within any coset \(W\) of \(J^\perp\), the cosets of \(H\) form rows and the cosets of \(K\) form columns. Every row meets every column in a coset of \(J\). Let \(F_{uv}\) be the sum of \(w\) over cell \((u,v)\), and \(R_u=\sum_v F_{uv}^2\). Define positive functions \(g,h\) in that cell by
+\[
+                 g(c)^2=w(c)F_{uv}/R_u,\qquad
+                 h(c)^2=w(c)R_u/F_{uv}.
+\]
+Then \(gh=w\), the sum of \(g^2\) on every row is one, and the sum of \(h^2\) on every column of \(W\) equals \(\sum_{uv} F_{uv}^2\).
+
+The latter sum is largest at \(W=J^\perp\), strictly so. Indeed write \(U=R_i+J\). Before normalization the sum at \(W=z+J^\perp\) is the Gaussian mass of
+\[
+ (z,z)+\{(x,y)\in U^*\times U^*:x-y\in U\}.
+\]
+The translate of a lattice has strictly smaller Gaussian mass unless the shift belongs to the lattice, by Poisson summation with strictly positive Fourier coefficients. Here membership means \(z\in U^*\). This proves the bound by \(B_i(J)^2\).
+
+Apply Cauchy--Schwarz to \(\sum_{c\in C}\prod_i g_i(c_i)h_i(c_i)\). The first sum of squares is one by eliminating the last block, then the penultimate block and so on, since the allowed values under each prefix form a row. The second is at most \(\prod_i B_i(J_i)^2\) by reversing the procedure. All weights are positive, so equality forces all projections to lie in \(J_i^\perp\). Orthogonality and \(C=C^\perp\) then put every pure \(J_i\) into \(C\). \end{proof}
+
+This argument accommodates repeated prime divisors. Using only the full discriminant group, without its subgroups \(J\), would miss integral extensions within one block.
+
+\subsection{Local estimates}
+
+Units split off orthogonally in every integral lattice. Under the first hypothesis of Theorem~\ref{comparecentral} the remaining lattice is spanned over the reals by its roots. Take the irreducible components of its root lattice as blocks. We use the classical ADE classification and the standard coordinate models \cite[Chapter~4]{cs}. We will show that each \(B_i(J)\le1\), and that saturation can leave only cubic factors.
+
+\paragraph{The \(D\) and exceptional systems.} For \(D_s,\ s\ge4\), the four normalized translate masses are
+\[
+ (1+z)/2,\quad (1-z)/2,\quad z/2,\quad z/2,\qquad z=2^{-s/4}.
+\]
+This follows by splitting integer vectors by parity and then doing the same for half-integer vectors, using \(\vartheta_2(i)=\vartheta_4(i)=2^{-1/4}t\). Hence \(B_i(0)^2=1/2+2^{-s/2}<1\). A nontrivial isotropic subgroup has order two and yields either \(\mathbb Z^s\), or the spin extension when \(4\mid s\). The latter has mass ratio \(1/2+z\le1\), with equality only at \(s=4\), when the four orthogonal half-sign vectors given by a Hadamard matrix give a unit basis. The same statements hold for \(A_3=D_3\) with only the vector extension.
+
+For \(A_1\) the squared sum is one, since diagonal gluing gives the rotated integer plane. For \(E_8\) the ratio is \(3/4\). In \(E_7,E_6\) the discriminant orders are 2 and 3. At each such order a mass vector is constant on nonzero classes by negation, and proportional to the corresponding one for \(A_1,A_2\), respectively. In fact Poisson summation gives \(\sum w(c)=\sqrt{|D|}w(0)\). The index-two and index-three gluings \(E_7\perp A_1\subset E_8\), \(E_6\perp A_2\subset E_8\) therefore give \(B_{E_7}(0)B_{A_1}(0)=B_{E_6}(0)B_{A_2}(0)=3/4\). Both exceptional factors are strictly below one since \(B_{A_2}(0)\ge t^{-2}>3/4\). No nonzero isotropic subgroup exists in these prime orders.
+
+\paragraph{The \(A\) series.} Write \(R=A_{N-1}\subset\mathbb Z^N\) as the zero-sum section. Its discriminant is cyclic of order \(N\), with pairing \(-ij/N\bmod1\). The normalized masses for residues \(|j|\le N/2\) are
+\[
+ w(j)=t^{1-N}\!\!\sum_{\substack{x\in\mathbb Z^N\\\sum x_i=j}}
+             e^{-\pi\sum_i(x_i-j/N)^2}.
+\]
+An isotropic subgroup of order \(h\) exists exactly for \(h^2\mid N\), and
+\begin{equation}\label{c9}
+B_R(J)^2=\sum_{i=0}^{N/h^2-1}
+          \left(\sum_{\ell=0}^{h-1}w(hi+\ell N/h)\right)^2.
+\end{equation}
+We give the estimates used for arbitrary \(N\). Write \(\tau(s)=\sum_{a\in\mathbb Z}e^{-\pi(a-s)^2}\). For \(|s|\le1/2\), Poisson summation, keeping the first two nonconstant characters, gives
+\[
+ \tau(s)/t\le \exp(-16 e^{-\pi}s^2/t)\le e^{-.6s^2}.
+\]
+Here \(1-\cos(2\pi s)\ge8s^2\). Let \(P_s(a)=e^{-\pi(a-s)^2}/\tau(s)\), and let \(\phi_s(u)\) be its characteristic function at frequency \(2\pi u\). We have
+\[
+ P_s(0)(P_s(1)+P_s(-1))\ge2e^{-\pi}/t^2>.073.
+\]
+Indeed \(e^{-2\pi s^2}\cosh(2\pi s)\ge1\), since replacing the hyperbolic cosine by \(1+2\pi^2 s^2\) already suffices by checking the endpoints and the single interior maximum as a function of \(s^2\). Expanding \(|\phi_s|^2\) and retaining these pairs shows \(|\phi_s(u)|\le e^{-8(.073)u^2}\) for \(|u|\le1/2\). Fourier inversion for the sum of \(N\) independent copies, with \(s=j/N\), now gives
+\begin{equation}\label{c10}
+w(j)\le t(\tau(s)/t)^N\int_{-1/2}^{1/2}|\phi_s(u)|^Ndu
+       \le 2.6 N^{-1/2} e^{-.6 j^2/N}.
+\end{equation}
+Thus the zero mass \(w_J\) of the extension, in the same normalization, is at most \(2.6N^{-1/2}(1+2.3h/\sqrt N)\), by bounding the sum on either side of zero by the Gaussian integral. Every other mass is at most \(w_J\), and their sum including zero is \((\sqrt N/h)w_J\) by Poisson summation. Hence for \(N\ge121\), with \(x=h/\sqrt N\),
+\[
+ B_R(J)^2\le\frac{2.6^2(1+2.3x)^2}{Nx}<.94.
+\]
+The expression is convex in \(x>0\), so it suffices to check \(x=1/\sqrt N,1\), both decreasing in \(N\) there.
+
+For \(3\le N\le120\) the verifier checks \eqref{c9} strictly below .94 in all 179 cases other than \(N=4,h=2\), already treated. Here are the arithmetic details. Bound \(e^{-\pi}\) between .043213 and .043214. Convolve the upper weights on \([-8,8]\) with upward rounding. The discarded unnormalized mass is at most \(240(.043214)^{81}(1.087)^{119}/(1-.043214)\) by the union bound. For the factor \(e^{\pi j^2/N}\), separate the integer part of \(j^2/N\), use the reciprocal lower nome and bound \(e^x\) on the fractional part by \((1-x/2^{20})^{-2^{20}}\) with \(\pi\) rounded up. The denominator is bounded below by \((1+2(.043213))^{N-1}\). Thus the finite certificate uses upper bounds throughout.
+
+\paragraph{Equality.} Apply \eqref{c8}. A nonzero \(J_i\) at equality must supply an actual cubic extension in that block by the equality assertion in the lemma and the preceding list. This splits off a cubic summand. The only possible remaining blocks are \(A_1\). In their discriminant code choose a systematic generator \([I\mid U]\). Binary self-duality gives \(UU^t=I\). With \(\rho=w(1)/w(0)=\sqrt2-1\), the remaining bound is Cauchy--Schwarz on \(\rho^{\mathrm{wt}(x)}\) and \(\rho^{\mathrm{wt}(xU)}\). Equality forces equality of the weights for all \(x\). Thus \(U\) is a permutation, and paired \(A_1\)'s give integer planes. This last step is the binary Construction A argument of \cite[Theorem~1]{binary}. This proves the first assertion of Theorem~\ref{comparecentral}.
+
+For instance, gluing \(A_2\) blocks by arbitrary ternary self-dual codes gives mass ratio at most \(.94^{b/2}\) for \(b\) blocks. These are gluings of two-dimensional root systems. The one-dimensional lattice \(\sqrt3\mathbb Z\) has a different local estimate.
+
+\section{Individual neighbors of the cubic lattice}\label{sec:prime}
+We prove the second part of Theorem~\ref{comparecentral}. When \(b=0\) the two lattices coincide. Assume henceforth \(b>0\).
+
+A change from \(\mathbb Z^n\) to a neighbor imposes congruences on its integral points and adds fractional translates. The same coordinate appears in the congruence and in the shift. We keep the two variables together. Define the normalized one-dimensional sum
+\[
+ W(s,u)=t^{-1}\sum_{m\in\mathbb Z}e^{-\pi(m+s)^2}e^{2\pi i m u}.
+\]
+Its modulus is periodic in both variables and invariant under sign changes and interchange by Poisson summation. It is at most one, strictly unless both arguments are integral. The following finite sampling estimate is the main input.
+\begin{equation}\label{c11}
+S_p(d_p)=\sum_{a,b\bmod p}|W(a/p,b/p)|^{d_p}
+            \ \le p ,
+\end{equation}
+with equality at 2 and 3 and strict inequality at all larger primes.
+
+\paragraph{Reduction to the sampled moment.} In the notation of Theorem~\ref{comparecentral}, \(pL\subset\mathbb Z^n\), and reduction of \(pL\) modulo \(p\) identifies \(L/M\) with \(C\). The sublattice \(M\) consists of the integers reducing to \(C^\perp\), by inclusion and index. For a fixed integral lift \(\tilde a\) of each \(a\in C\), choose \(z_a\in\mathbb Z^n\) such that \(z_a+\tilde a/p\in L\). Summing the characters of the congruence gives the exact expression
+\begin{equation}\label{c12}
+\frac{T(L)}{t^n}=p^{-b}\sum_{a,c\in C} e^{-2\pi i(c,z_a)/p}
+                  \prod_{\nu=1}^n W(\tilde a_\nu/p,c_\nu/p).
+\end{equation}
+Take absolute values and discard coordinates outside the \(d_p\) chosen sets. Apply Hölder with exponent \(d_p\) to the products on each set. Each powered sum is exactly \(S_p(d_p)^b\) because the two restrictions are independent bijections. Therefore the right side is at most \((S_p(d_p)/p)^b\).
+
+\paragraph{The two small primes.} At two the four moduli are \(1,2^{-1/4},2^{-1/4},0\), giving \(S_2(4)=2\). For three use
+\[
+ W(s,u)=e^{-2\pi i su}W(-u,s)
+\]
+by Poisson summation. In particular \(W(s,s)^6=e^{-6\pi i s^2}|W(s,s)|^6\). For residues represented by \(0,\pm1\), the phase in the sixth power is \(e^{-2\pi i ac/3}\) at \((a/3,c/3)\), by conjugation and the positive real values on the axes. To evaluate the sum, reflect the integer lattice in dimension \(2p\) in the hyperplane perpendicular to the all-ones vector. The reflection sends \(x\) to \(x-(\sum x_i)\mathbf{1}/p\). In \eqref{c12} its code is the repetition line and \(\sum (z_a)_i=-a\bmod p\) when using the constant lift \(a\). Thus for \(p=3\) every term has nonnegative phase after multiplication. Since reflection preserves mass, \(S_3(6)=3\).
+
+\paragraph{Equality.} At \(p=2,3\) equality implies that unused columns are zero and all the products on the chosen sets have equal modulus at every pair of inputs. This follows from equality in the two bounds, with the value at zero fixing proportionality. Setting \(c=0\) shows that each change of information set preserves Hamming weight, since the modulus on the nonzero first-axis symbols is a fixed number strictly between zero and one. A linear Hamming isometry is a signed permutation here, as seen on the unit vectors. Permuting and changing signs of the ambient coordinates leaves \(b\) disjoint repetition blocks of length \(2p\), plus unused coordinates.
+
+For \(p=3\) the one-coordinate samples are nonzero. For the only nontrivial case \(W(1/3,1/3)\), the term \(m=0\) dominates the rest by the Gaussian series. Equality in the triangle inequality in \eqref{c12} forces all summands to be nonnegative real. Taking the second input supported on one repetition block forces the sum of \(z_a\) there to be \(-a_j\bmod3\), where \(a_j\) is its block symbol. Hence the extension is the orthogonal sum of the indicated reflections and integer coordinates. For \(p=2\) the zero at \((1/2,1/2)\) leaves the diagonal bit undetermined. Take the two inputs supported on distinct single blocks. This forces the off-diagonal block sums of each generator lift to be zero modulo two. Each four-coordinate block therefore extends independently. Its even-sum section is \(D_4\) and either parity choice gives a cubic spin extension, as in Section~\ref{sec:ade}. This proves rigidity.
+
+In particular every line at two has weight divisible by four, since \(pL\) has norms divisible by \(p^2\). At three the weight is divisible by three. The only missing nonzero weight is three, giving a single repetition block after sign changes. For length three, integrality of \(|z+\mathbf{1}/3|^2\) forces \(\sum z_i=1\bmod3\). This gives the reflection \(x\mapsto x-2(\sum x_i)\mathbf{1}/3\) in that block. This proves the assertion about single neighbors. In the ternary case the reflected unit vector has residue \(1\) after multiplication by three, and its integral part has sum \(1\). This identifies the nonintegral generator modulo the common section.
+
+\subsection{The moment estimate for primes at least five}
+
+Here the extra coordinate in \(2p+1\) matters. In fact the equality model from reflection at length \(2p\) shows \(S_p(2p)\ge p\) by \eqref{c12}. The pointwise bound from Section~\ref{sec:ade} alone would lose too much near the origin. The fourth-order correction has mean zero to high accuracy on the square grid.
+
+For \(5\le p<200\) the verifier sums the moduli with rigorous upper rounding. For the infinite range put \(d=2p+1\), \(z=s-iu,\ R=|z|\), with \(s,u\) centered modulo one. Then
+\[
+ |W(s,u)|=e^{-\pi R^2/2}|G(z)|,\qquad
+ G(z)=t^{-1}e^{-\pi z^2/2}\sum_{j\in\mathbb Z}e^{-\pi j^2-2\pi jz}.
+\]
+This entire function satisfies \(G(iz)=G(z)\) by Poisson summation. The triangle inequality and translated Gaussian maximality give \(|G(z)|\le e^{\pi|z|^2/2}\) even off the square. At zero,
+\[
+ G(z)=1+\alpha z^4+\cdots,\qquad
+ \alpha=(2\pi)^4\,\mathbb E j^4/24-\pi^2/8,\quad |\alpha|<4.
+\]
+The expectation is for the one-dimensional discrete Gaussian at \(\pi\), with \(\mathbb E j^2=1/(4\pi)\) by differentiating Poisson summation. The fourth moment bound follows from the first four positive terms and a geometric tail. Cauchy on the unit circle bounds the remaining terms by \(5R^8\) for \(R\le1/4\), using only multiples of four. For these \(R\),
+\begin{equation}\label{c13}
+|W|^d\le e^{-\pi dR^2/2}(1+d\alpha\operatorname{Re}z^4)
+                   +10d^2 R^8 e^{-1.3d R^2}.
+\end{equation}
+Indeed \(|G-1|\le4.02R^4\), and the Hessian norm of \(|1+w|^d\) in the real plane is bounded on the segment by \(d(d-1)(1+|w|)^{d-2}\). Use \(\pi/2-4.02/16>1.3\).
+
+By the two one-dimensional estimates in Section~\ref{sec:ade}, \(|W|\le e^{-.57R^2}\) on the centered square. Extend the sampled left side by zero to the rest of the plane. For \(R>1/4\) the right side of \eqref{c13} plus \(2e^{-.57d R^2}\) dominates this extension. In fact \((1+4dR^4)e^{-(\pi/2-.57)dR^2}\le1\) there for \(d\ge401\), by \(e^x\ge1+x^2/2\) and \(x\ge dR^2\).
+
+Sum on \(p^{-1}\mathbb Z^2\). The first term of \eqref{c13}, including its signed correction, has sum at most \(2p^2/d+.001\). In detail, the Gaussian transforms to \(2p^2/d\) times the weights \(e^{-2\pi p^2|\ell|^2/d}\) for \(\ell\in\mathbb Z^2\). The harmonic polynomial \(\operatorname{Re}z^4\) adds the multiplier \((2p/d)^4\operatorname{Re}(\ell_1+i\ell_2)^4\), by differentiating the Fourier transform. Its value at zero vanishes. At all other points the absolute error is bounded by
+\[
+ p\sum_{m\ge1}8m(1+16dm^4)e^{-3pm^2}<.001,
+\]
+grouping by maximum coordinate \(m\). The tail is at most twice its first term, and \(100p^3e^{-3p}<10^{-6}\) for \(p\ge200\).
+
+For \(a=.26,.08\), Poisson summation gives
+\[
+ \sum_{z\in p^{-1}\mathbb Z^2}e^{-adR^2}
+ \le 1.001\,\pi p^2/(ad),
+\]
+since the dual exponent \(\pi^2p^2/(ad)>100\) and the two geometric tails are negligible even with this rounding. Using \(\max_{y\ge0} y^4 e^{-1.04 y}<4.1\), the sum of the second term of \eqref{c13} is at most
+\[
+ 10\cdot4.1\cdot12.2\,p^2/d^3<.32.
+\]
+The outer correction is at most \(80(p^2/d)e^{-.49d/16}<.04\), decreasing in the indicated range. The deficit \(p-2p^2/d=p/d>.49\) proves strict \eqref{c11}.
+
+\paragraph{The finite range.}
+For \(5\le p<200\) the symmetries leave \(0\le b\le a\le(p-1)/2\), with multiplicities \(1,4,8\) at the origin, on the two other boundary rays, and in the interior, respectively. Use \(-5\le j\le5\) in \(W\). The omitted numerator is at most \(2e^{-121\pi/4}/(1-e^{-12\pi})<10^{-32}\) in modulus. At phases reduced to \([-\pi,\pi]\), the first 24 terms for each of sine and cosine have error at most \(4^{48}/48!<10^{-32}\) by Taylor's theorem through degree 47. The interval sums prove \eqref{c11} strictly for all 44 primes using \(72\,759\) representatives. They also give \(S_5(10)>5.249\), so replacing \(2p+1\) by \(2p\) fails in this moment test.
+
+\subsection{Examples with increasing minimum}
+
+For primes \(p\ge101\), evaluate all polynomials in three variables of total degree at most \(e=\lfloor\sqrt p\rfloor\) on \(\mathbb F_p^3\). The code is self-orthogonal by summing monomials of degree at most \(2e<p-1\) in each variable. Its dimension is \(b=\binom{e+3}{3}\) and minimum weight at least \(p^3-ep^2\) by the polynomial zero bound. Here \(b/p^2\le(1.1)(1.2)(1.3)/(6\sqrt p)<1/7\). Thus \(2pb<p^3-ep^2\) and successive selection gives \(2p+1\) disjoint information sets. Every set of at most \(e+1\) points allows separate interpolation by products of affine factors, so the dual minimum is at least \(e+2\).
+
+For existence, lift a row basis to \(U\) over the integers. Correct the lift by \(pV\), choosing \(VU^t=-UU^t/(2p)\bmod p\), possible by row independence, with division by two in the field after dividing the integer matrix by \(p\). The new rows have products divisible by \(p^2\). Adjoin their \(1/p\) multiples to \(M=\{x\in\mathbb Z^{p^3}:x\bmod p\in C^\perp\}\). The lattice is integral unimodular by index and its intersection with the integer lattice is precisely \(M\). Every such neighbor has minimum at least \(\min(p^2,e+2,p-e)\) by inspecting the integral and fractional cosets separately. In particular the minimum diverges.
+
+In detail, a nonzero integral vector is either in \(p\Z^{p^3}\) or has at least \(e+2\) nonzero coordinates. A nonintegral vector has at least \(p^3-ep^2\) coordinates at distance at least \(1/p\) from the integers. This completes Theorem~\ref{comparecentral}.
+
+\subsection{A reduction preserving ties}\label{sec:ties}
+The preceding single-neighbor calculation gives a reduction complementary to Theorem~\ref{amp}.
+\begin{proposition}\label{ties}
+
+For every noncubic integral unimodular \(L\) of rank \(n\), the following procedure either proves \(T(L)< t^n\) at a final cubic neighbor or produces an integral unimodular \(K\) of positive rank \(d\le 2n-2\) with minimum at least three and
+\[
+          T(K)/t^d \ \ge\ (T(L)/t^n)^\epsilon,\qquad
+                       \epsilon\in\{1,2\}.
+\]
+In particular the full central comparison, including rigidity, is equivalent to the strict comparison on the class of minimum at least three. One can use \(\epsilon=1\) until the possible final doubling.
+
+\end{proposition}
+
+\begin{proof} Strip off unit summands, which preserves the ratio. A root \(\alpha\) is primitive. Its perpendicular section has discriminant order two since the projection of \(L\) onto the root line is the dual of \(\mathbb Z\alpha\). The lattice is the diagonal gluing of these two sections. For each section the two translate masses \(a_0,a_1\) satisfy \(a_0+a_1=\sqrt2 a_0\) by Poisson summation. Shifting the root line by \(\alpha/2\) interchanges its two entries. Consequently
+\[
+ \frac{G_\alpha}{T(L)}
+   =\frac{2(\sqrt2-1)}{1+(\sqrt2-1)^2}=2^{-1/2}.
+\]
+For two orthogonal roots \(\alpha,\beta\), the shift inequality of \cite{shift} gives \(G_{\alpha+\beta}T(L)\ge G_\alpha G_\beta\). Indeed for arbitrary real shifts \(x,y\), separating sums and differences modulo \(2L\) and applying Cauchy--Schwarz gives
+\[
+ T(L+x)^2 T(L+y)^2\le T(L)^2 T(L+x+y)T(L+x-y).
+\]
+The last two translates coincide at \(x=\alpha/2,\ y=\beta/2\). In the absence of units \(v=\alpha+\beta\) is nonzero modulo two. One neighbor in \eqref{c1} is a reflection of the original, so the other has at least the original mass. It contains both orthogonal units \((\alpha+\beta)/2,(\alpha-\beta)/2\), because \(\beta\in M\). Strip all units again. The rank has dropped by at least two.
+
+If the new neighbor is cubic, the old lattice is a single 2-neighbor of the integer lattice. In cubic coordinates their common sublattice is the even-parity section on a nonempty set of \(s\) coordinates. The two distinct integral extensions force \(4\mid s\), since a lift outside the cubic lattice is half-integral on that set. Either alternative extension is \(D_s^+\) up to signs, with integer lines elsewhere. For \(s=4\) it is cubic. For \(s\ge8\) its normalized mass is \(1/2+2^{-s/4}<1\) by the parity formula of Section~\ref{sec:ade}. The old lattice was unit-free, so the latter strict case applies. All preceding changes were nondecreasing in normalized mass, proving strict comparison for the initial lattice.
+
+If the process stops at positive rank with no roots, the assertion follows with exponent one. Otherwise let \(B\) be the remaining unit-free lattice. It has a root \(\alpha\) and no orthogonal pair of roots. In \(B\perp B\) use the two roots \((\alpha,0),(0,\alpha)\). The mass calculation is now an equality by independence. Split off the two displayed units. In the complement, the integral coset is \((B\cap\alpha^\perp)^2\) and has minimum at least three. In the other coset each component has the form \(x+\alpha/2\) with \((x,\alpha)=-1\), so has norm \(|x|^2-1/2\ge3/2\). This gives a unit-free, root-free complement of rank \(2\rk B-2>0\), with normalized mass equal to the square of that of \(B\). \end{proof}
+
+\section{Transferring a strict violation}\label{sec:amplification}
+The preceding argument retains equality but gives only the constant lower bound three on the minimum. For a strict violation we may spend a small amount of normalized log mass. An index \(p^l\) costs at most \(l\log p\) in log mass. We use the same index to remove short vectors from many orthogonal copies, while excluding short fractional vectors introduced by the extension.
+\begin{proof}[Proof of Theorem~\ref{amp}]
+Write \(\gamma(B)=(\log T(B))/\rk B-\log t\).
+
+If \(L\) is odd choose a lift \(w\) of the characteristic class, so \((w,x)=|x|^2\bmod2\). In the orthogonal sum of \(s\) copies, for \(8\mid s\), take the even sublattice \(U\) and adjoin \((w,\ldots,w)/2\). This vector pairs integrally with \(U\), has even norm and has order two modulo \(U\). Hence the result is even unimodular. Moreover \(T(U)\ge T(L)^s/2\) by character averaging and positivity of translated Gaussian mass. Taking \(s\) large gives a fixed even unimodular \(B\) with \(\gamma(B)>\gamma(L)-\eta/2\). For even \(L\) use \(B=L\).
+
+Let \(b=\rk B\), \(Y=B^{\perp j}\), \(N=bj\), and choose a prime \(N<p<2N\). Fix \(0<\delta<\min(\eta/2,1/16)\). Take \(a>0\) so large that \(\log\Theta_B(a)/b<\delta/4\). Fix \(0<c<\min(\delta/(4a),1/50)\). Set \(l=\lfloor\delta N/\log p\rfloor\). Choose uniformly a totally isotropic \(l\)-space \(H\) in \(V=Y/pY\) with its nonsingular symmetric pairing. Such spaces exist in large rank, by the classification of quadratic forms over finite fields \cite{lam}, since the Witt index is at least \(N/2-1\).
+
+For each nonzero \(\xi\in V\),
+\begin{equation}\label{c16}
+\Pr(\xi\in H^\perp)\le 2p^{1-l},\qquad
+ \Pr(\xi\in H)\le 2p^{1+l-N}.
+\end{equation}
+Indeed the orthogonal group acts transitively on nonzero vectors of any fixed norm by Witt extension, including nonzero isotropic vectors. Each such orbit has size at least \(p^{N-1}/2\) for large \(N\). Diagonalizing the pairing and using additive characters gives \(p^{N-1}\) plus an error at most \(p^{N/2}\) in the count at each norm, since each nontrivial one-variable quadratic Gauss sum has modulus \(\sqrt p\). Discard the zero vector if necessary. Now bound the intersections of each orbit with \(H^\perp,H\) by their sizes.
+
+Let \(M\subset Y\) be the inverse image of \(H^\perp\). A nonzero \(x\in Y\) of norm below \(cN\) has nonzero reduction, since \(p^2\min(Y)>cN\). Their number is at most \(e^{acN}\Theta_B(a)^j<e^{\delta N/2}\). Thus by \eqref{c16} the probability any survives in \(M\) tends to zero.
+
+We must also control the fractional vectors introduced by the extension. We have \(M^*=Y+H/p\) with lifts understood. Each member of \(M^*\setminus Y\) of norm below \(cN\) has the form \(y/p\) for \(y\in Y\) with nonzero reduction in \(H\). Before imposing the latter condition the number of candidates is at most
+\[
+ e^{2\pi cN}\Theta_Y(2\pi/p^2)
+ =e^{2\pi cN}(p/\sqrt2)^N\Theta_B(\pi p^2/2)^j.
+\]
+After multiplying by the second bound in \eqref{c16}, the logarithm divided by \(N\) is at most \(\delta+2\pi c-\frac12\log 2+o(1)<0\). This second exclusion is needed even though the old short vectors have been removed.
+
+Fix a successful \(H\). Lift a basis to \(u_i\in Y\). The reductions are independent so there exist \(v_i\in Y\) with
+\((v_i,u_j)\equiv-((u_i,u_j)/p)/2\bmod p\) simultaneously. Then all products of \(u_i+pv_i\) are divisible by \(p^2\). Adjoin \((u_i+pv_i)/p\) to \(M\). These vectors pair integrally with \(M\) and have even norm since \(Y\) is even and \(p\) odd. Their images have order \(p\) modulo \(M\) and are independent there, by reduction of their numerators. The resulting lattice \(K_N\) is even unimodular, meets \(Y\) in \(M\), and has no nonzero vector of norm below \(cN\) by the two exclusions. Finally every translate of \(M\) has mass at most \(T(M)\), so \(T(K_N)\ge T(M)\ge p^{-l}T(Y)\). This gives \(\gamma(K_N)\ge \gamma(B)-\delta\), as asserted. \end{proof}
+
+It follows that the central comparison for all integral unimodular lattices is equivalent to uniform convergence of \(\gamma(K_N)_+\) to zero for even unimodular lattices of minimum at least \(cN\), for \emph{each} fixed \(c>0\). Indeed, in case of a violation take \(\eta=\gamma(L)/2\). The reverse implication from universal comparison to convergence is immediate.
+
+\section{Comparison when both minima are large}\label{sec:high}
+We prove Theorem~\ref{minima}. Write \(b=\pi^2/a\). A lower bound on the minimum enters twice. It controls how rapidly the series decays after removing zero, and it separates points in a whole ball. The first use gives an explicit finite-rank bound. The second gives a smaller asymptotic threshold.
+
+\subsection{Energy on the two sides of Poisson summation}
+
+Every lattice satisfies a fourth-moment inequality at every exponent. For independent Gaussian samples \(X,X'\) on \(Y\) at exponent \(a\), the sum and difference are conditionally independent with identical laws given their common parity class modulo \(2Y\). Their squared norms have nonnegative covariance. Expanding with \(C=\mathbb E XX^t\) gives
+\[
+ 2\operatorname{Var}|X|^2-4\tr(C^2)\ge0,\qquad
+ f_Y''(a)\ge2v_Y(a)^2 .
+\]
+The zero vector gives a second, elementary inequality on either side,
+\begin{equation}\label{zero}
+ v_Y(a)\ge c\big(1-e^{-N f_Y(a)}\big).
+\end{equation}
+We will use the curvature bound to find an exponent where this inequality is most effective.
+
+The function \(t\mapsto g(\pi e^t)\) is convex. For \(a\ge\pi\), its second derivative is \(a\,\mathbb E J^2(a\,\mathbb E J^4/\mathbb E J^2-a\,\mathbb E J^2-1)>0\), with \(J\) the scalar discrete Gaussian at \(a\). Use \(J^4\ge J^2\) and \(a\,\mathbb E J^2\le1/2\) from \eqref{dual}. Reflection by Poisson gives the other half.
+
+\paragraph{Selecting the side and the exponent.} Suppose that at a width \(a\), \(f_Y(a)\ge g(a)+\epsilon\) for \(\epsilon\ge0\). By \eqref{dual} the dual satisfies the corresponding lower bound at \(b\). As
+\[
+                 \frac{a}{2(a+\pi)}+\frac{b}{2(b+\pi)}=\tfrac12 ,
+\]
+we may select one of the two sides with \(v(a)\le1/(2(a+\pi))\), relabelling its exponent as \(a\). No determinant condition on the selected side is needed from this point. For \(T>0\) write \(r_T=1/(2(T+\pi))\). Since \(v'\le-2v^2\), at \(A=\max(a,T)\)
+\[
+ v(A)\le \frac1{2(A+\pi)},\qquad
+ f(A)\ge g(a)+\epsilon-\tfrac12\log\frac{A+\pi}{a+\pi}.
+\]
+The function \(g(a)+\tfrac12\log((a+\pi)/(2\pi))\) is minimized at \(\pi\). It is convex in \(\log a\) by the preceding convexity argument and invariant under \(a\mapsto\pi^2/a\). Consequently for \(a\le T\) we have
+\begin{equation}\label{a14e}
+f(A)\ge g(\pi)+\epsilon-\tfrac12\log\frac{T+\pi}{2\pi}.
+\end{equation}
+
+\paragraph{An estimate in every rank.}
+Set \(T_H=\pi(2e^{2H}-1)\) and \(s_H=r_{T_H}\). Take \(T=T_{g(\pi)}\), so \(r_T=c_1\). For \(a\le T\), \eqref{a14e} gives \(f(A)\ge\epsilon\). For \(a>T\) this follows from the initial lower bound. Now
+\[
+ c(1-e^{-N\epsilon})\le v(A)\le c_1 .
+\]
+Solving for \(\epsilon\) proves the stated estimate whenever \(c>c_1\).
+
+\paragraph{Localizing a possible maximum.}
+Suppose \(c\ge0.066,\ N\ge50\). Both minima exceed one. Thus \(f_Y-g<0\) for sufficiently large \(a\), since the first nonzero shell decays faster than \(e^{-a}\). Apply the same argument to the dual and use \(\det Y\ge1\) for sufficiently small \(a\). Any nonnegative value therefore gives a nonnegative maximum at a finite exponent. By \eqref{dual} the dual excess differs by a constant after reflection, so the reflected point is a nonnegative maximum on the other side too.
+
+Both maximizing exponents are below \(3.8\). Indeed for \(a\ge3.8\),
+\[
+ g(a)\le \frac{2e^{-a}}{1-e^{-3a}}<0.045,\qquad
+ -g'(a)\le\frac{1-e^{-g(a)}}{1-4e^{-3a}}<1.001\,g(a).
+\]
+Use \(j^2\ge1+3(j-1)\) and \(j^2\le4^{j-1}\) for integers \(j\ge1\), retaining the first pair in the nonzero mass for the derivative estimate. At a nonnegative maximum \(v_Y(a)=-g'(a)\). By \eqref{zero} this would imply
+\[
+ c\le\frac{-g'(a)}{1-e^{-Ng(a)}}<1.001\big(g(a)+1/N\big)<0.066,
+\]
+where \(1/(e^x-1)\le1/x\). The same contradiction applies on the dual side.
+
+Now take \(T=3.8\) at such a maximum. For \(c\ge0.07316,\ N\ge127\), \eqref{a14e} and \eqref{zero} give
+\[
+ v(T)\ge0.07316(1-e^{-127\delta})>r_T,\qquad
+ \delta=g(\pi)-\tfrac12\log((3.8+\pi)/(2\pi))>0.033.
+\]
+This contradicts the choice of side and proves strict comparison in the indicated ranks.
+
+\subsection{A spherical code bound}
+For the asymptotic assertion define
+
+\begin{equation}\label{capdef}
+ \begin{aligned}
+ z&=227/500,\quad w=\sqrt{1-z^2},\quad x=(1/w-1)/2,\\
+ D_{\rm cap}&=(1+x)\log(1+x)-x\log x+\tfrac12\log(2(1-z)),\\
+ C(H)&=s_H\exp\{2(D_{\rm cap}-T_Hs_H)\},\\
+ c_{\rm cap}&=C(g(\pi))\in(0.06604664693,\ 0.06604664695).
+ \end{aligned}
+\end{equation}
+
+For a set of points separated by \(\sqrt{dN}\) inside the ball of radius \(\sqrt{sN}\), \(s\ge d>0\) fixed, the logarithm of its cardinality divided by \(N\) is at most
+\begin{equation}\label{a14b}
+D_{\rm cap}+\tfrac12\log(s/d)+o(1).
+\end{equation}
+We reduce this estimate to the classical Kabatiansky--Levenshtein bound in \cite[Eq.~(2.6)]{cz}. Embed the ball in a sphere of the same radius in one more dimension by appending a nonnegative coordinate. Distances do not decrease. Normalize to the unit sphere, so pairwise inner products are at most \(1-d/(2s)\). Put
+\(\rho^2=d/(2s(1-z))<1\), \(h=\sqrt{1-\rho^2}\). A random pole puts any fixed point in the height band \([h,h+1/N]\) with probability \(\exp(N\log\rho+o(N))\), by the density proportional to \((1-u^2)^{(N-2)/2}\). Some pole retains at least that fraction. Normalize the orthogonal projections of the retained points onto the equator. Two such projections with original heights \(h_i,h_j\) have inner product at most
+\[
+ \frac{1-d/(2s)-h_i h_j}{\sqrt{(1-h_i^2)(1-h_j^2)}}=z+o(1).
+\]
+Apply the fixed-angle code estimate first at any fixed cosine just above \(z\), then pass to \(z\) by continuity. Subtracting \(\log\rho\) gives \eqref{a14b}. This choice of angle is fixed throughout.
+
+\paragraph{Excluding low energies.} Let \(T>0,\ r_T=1/(2(T+\pi))\), and suppose
+\begin{equation}\label{a14c}
+r_T\exp(2(D_{\rm cap}-Tr_T))<c,\qquad D_{\rm cap}<Tr_T.
+\end{equation}
+Choose \(d\) strictly between the left side of the first inequality and \(\min(c,r_T)\), and \(s>r_T\) sufficiently close to \(r_T\) that
+\(s<1/(2T)\) and \(D_{\rm cap}+\tfrac12\log(s/d)-Ts<0\). Uniformly for \(A\ge T\),
+\begin{equation}\label{a14d}
+\sum_{\substack{y\in Y\\0<|y|^2\le sN}}e^{-A|y|^2}\le e^{-\delta N}
+\end{equation}
+for some fixed \(\delta>0\) and sufficiently large rank. Indeed partition \([d,s]\) into finitely many intervals \([l,u]\). Use \eqref{a14b} at \(u\) and the weight at \(l\). The function \(D_{\rm cap}+\tfrac12\log(r/d)-Tr\) increases up to \(s\) and has strictly negative maximum on this interval, so a sufficiently fine fixed mesh works. Only finitely many fixed-radius limits are used. Equation \eqref{a14d} excludes the simultaneous conditions \(f_Y(A)\ge\epsilon>0,\ v_Y(A)\le r_T\) in large rank. The zero vector then has probability at most \(e^{-\epsilon N}\), and Markov's inequality puts probability at least \(1-r_T/s>0\) inside the ball including zero.
+
+\paragraph{Finishing the proof.}
+If \(c>c_{\rm cap}\), take \(T\) just below \(T_{g(\pi)}>3.8\), keeping \(T>3.8\). At \(T_{g(\pi)}\) we have \(D_{\rm cap}<T_{g(\pi)}s_{g(\pi)}\), so both inequalities in \eqref{a14c} hold by continuity. Select a side at a nonnegative maximum as above. Equation \eqref{a14e} gives a fixed positive lower bound for \(f(T)\) even at \(\epsilon=0\), while \(v(T)\le r_T\). This contradicts \eqref{a14d} in sufficiently large rank.
+
+At \(c=c_{\rm cap}\), suppose the maximum is at least a fixed \(\epsilon>0\). Take \(T=T_{g(\pi)+\epsilon/2}\). The first quantity in \eqref{a14c} decreases strictly with \(T\), since \(r_T\) decreases and \(Tr_T\) increases. Equation \eqref{a14e} gives \(f(T)\ge\epsilon/2\), again impossible for large \(N\). This proves Theorem~\ref{minima}.
+
+\appendix
+\section{Transport and the cell estimate}\label{ap:cell}
+We give the transport argument for the first row of Table~\ref{parameters}. The matrix identity comes from the Gaussian transport method of \cite[Section~2]{km}, and the spectral test and choice of linear position follow \cite[Section~6]{cover}. We include the details both for the cell bound and for the distinct normalization needed in Lemma~\ref{lift}.
+
+\subsection{A spectral energy estimate}
+
+Let the target density be \(e^{-V_0}\), smooth and even with \(0<\alpha I\preceq\nabla^2 V_0\preceq bI\). Use the Brenier map \cite{brenier} \(T\) from the standard Gaussian \(\gamma\) to this law, and put \(\tau=DT\). Classical interior regularity for positive smooth densities with full convex support \cite{reg,cf} and Caffarelli contraction \cite{caff} applied in both directions yield smoothness and \(b^{-1/2}I\preceq\tau\preceq\alpha^{-1/2}I\). The change of variables gives differential entropy
+\[
+ \mathcal H=\tfrac n2\log(2\pi e)+\mathbb E\log\det\tau .
+\]
+Differentiate \(\log\det\tau=V_0(T)-|x|^2/2+\mathrm{const}\) twice and use symmetry of the derivatives of the transport potential. The result is
+\begin{equation}\label{bA1}
+I=\tau\nabla^2 V_0(T)\tau+Q+\mathcal L\tau,\quad
+ Q_{ij}=\tr(\tau^{-1}\partial_i\tau\,\tau^{-1}\partial_j\tau),
+ \quad\mathcal L g=-\tr(\tau^{-1}\nabla^2g)+\nabla V_0(T)\cdot\nabla g .
+\end{equation}
+Integrating a divergence in the target gives
+\begin{equation}\label{bA2}
+\mathbb E\tr(\tau^{-1}DW)=\mathbb E\nabla V_0(T)\cdot W,
+ \qquad \mathbb E f\mathcal L g=\mathbb E\nabla f^t\tau^{-1}\nabla g.
+\end{equation}
+The second identity uses \(W=f\nabla g\). To justify noncompact integrations first use cutoffs. In \eqref{bA1} test by \(\psi_R^2\tau\) with \(\psi_R=1\) on the radius \(R\) ball, supported in twice that ball, \(|\nabla\psi_R|\le C/R\). Drop the two positive semidefinite terms after pairing with the test matrix and apply Cauchy--Schwarz to the cutoff derivative. For \(J_R=\mathbb E\psi_R^2\sum_{ij}|\nabla\tau_{ij}|_{\tau^{-1}}^2\) one gets \(J_R\le\mathbb E\tr\tau+O(R^{-1})\sqrt{J_R}\). Thus \(\nabla\tau\) is square integrable and bounded smooth spectral tests on this spectral range pass to the limit. In the first identity, fields of bounded derivative follow by linear growth and Gaussian tails.
+
+Let \(h_0\) be \(C^1\) with \(x h_0'(x)\) nonnegative and nondecreasing, and write
+\[
+ F_0(t)=\int_0^t x^2 h_0'(x)^2\,dx,\qquad \theta(t)=F_0(t)/t.
+\]
+Then
+\begin{equation}\label{bA3}
+2\mathbb E\|h_0(\tau)-\mathbb E h_0(\tau)\|_{\rm HS}^2
+ \le\mathbb E\|\nabla h_0(\tau)\|_{\rm HS}^2
+ \le\mathbb E\tr\theta(\tau).
+\end{equation}
+Even Gaussian functions have no nonconstant Hermite degree below two, proving the first inequality. For the second, diagonalize \(\tau\) at a point and write \(C_{ijk}=\partial_k\tau_{ij}\), a symmetric tensor. For divided differences with the derivative at repeated nodes,
+\(h_0[x,y]^2\le F_0[x,y]/(xy)\) by Cauchy--Schwarz with weights \(r^2,r^{-2}\). The derivative of \(h_0(\tau)\) has coefficients \(h_0[\lambda_i,\lambda_j]C_{ijk}\), by polynomial approximation in \(C^1\). Test \eqref{bA1} by \(\theta(\tau)\) and use \eqref{bA2}. After relabeling, the coefficient of \(C_{ijk}^2\) from the last two terms is
+\(\theta(z)/(xy)+\theta[x,y]/z\), with \(x,y,z\) the three eigenvalues. In the cyclic sum the difference from \(F_0[x,y]/(xy)\), multiplied by \(xyz\), equals
+\[
+ (x^2+y^2+z^2-xy-yz-zx)\frac{F_0[x,y]-F_0[y,z]}{x-z}\ge0 .
+\]
+The quotient is nonnegative by convexity. Use continuity of the original cyclic sum at coincidences. This proves \eqref{bA3}.
+
+\subsection{A common normalization argument}\label{ap:position}
+
+We prove for \(c_0=0.7005\) and, conditional on the scalar test in Appendix~\ref{ap:long}, for \(c_0=0.688279\) that
+\begin{equation}\label{bA4}
+\mathcal H-\tfrac12\log\det\Cov
+       \ \ge\ n(\tfrac12\log(2\pi)+1-c_0).
+\end{equation}
+The left side is invariant under invertible linear transformations. We first explain the normalization in the two tests. Let \(g_0(t)=h_0(t)+\lambda(t-1)\), as specified below. In both tests \(g_0\) is increasing, concave, and for some \(p,q,r>0\)
+\[
+ p\log t-r\le g_0(t)\le p\log t+r+qt.
+\]
+For these functions and also for \(g_0(t)=t-1\) there is a positive definite \(A\) for which the transport to the law transformed by \(A\) satisfies \(\mathbb E g_0(\tau_A)=0\).
+
+For the proof, let \(T_A\) transport the Gaussian to the law of \(AX\) and let \(\tau_A=DT_A\). On \(\delta I\preceq A,B\preceq NI\), uniform spectral bounds hold. Strong concavity of log determinant, \eqref{bA2} with \(W=T_B-T_A\), and convexity of the transformed potential give
+\[
+\begin{aligned}
+ \frac{\alpha}{2N^2}\mathbb E\|\tau_B-\tau_A\|_{\rm HS}^2
+ &\le\mathbb E\tr\{\tau_A^{-1}(\tau_B-\tau_A)\}-\log(\det B/\det A)\\
+ &\le\mathbb E[V_0(A^{-1}BX)-V_0(X)]-\log(\det B/\det A)
+\end{aligned}
+\]
+for \(X\) of the original law. Thus \(G(A)=\mathbb E g_0(\tau_A)\) is continuous by uniform polynomial approximation on the common compact spectral interval. If \(Au=au\) for a unit vector \(u\), Gaussian integration by parts bounds \(\mathbb E u^t\tau_Au\le a M_2\), \(M_2^2=\mathbb E|X|^2\). In \eqref{bA2} with \(W(x)=uu^t x\), the transformed potential gives \(\mathbb E u^t\tau_A^{-1}u\le b M_2/a\). For the logarithmic tests, Jensen, including on the inverse, bounds \(u^tG(A)u\) between \(p\log(a/(bM_2))-r\) and \(p\log(aM_2)+r+qaM_2\). For \(g_0(t)=t-1\) the bounds instead are \(a/(b M_2)-1\) and \(a M_2-1\), by the arithmetic--harmonic mean inequality. For small \(\delta\) and large \(N\) the signs are negative and positive on the respective endpoint eigenspaces. Brouwer applied to the metric projection of \(A-G(A)\) onto this matrix interval gives a fixed point. The projection inequality \(\tr G(A)(B-A)\ge0\) for all admissible \(B\) excludes both endpoints by rank-one inward tests. Therefore \(G(A)=0\).
+
+\subsection{A short scalar test}
+
+Choose the eigenbasis of \(\mathbb E\tau\) in this position. Let \(\omega_i\) be the expected spectral probability in direction \(i\), \(m_i=\omega_i[t]\), and \(D'\) the transformed covariance. The linear part of \(T_i(G)\) is \(m_iG_i\) by Gaussian integration by parts. Its derivative energy is \(m_i^2\) out of \(\mathbb E|\nabla T_i|^2=\omega_i[t^2]\). The remaining odd degrees start at three. As in \eqref{b10} this gives the first inequality below, and the normalization gives the identity,
+\begin{equation}\label{bA5}
+D'_{ii}\le m_i^2+(\omega_i[t^2]-m_i^2)/3,\qquad
+ \mathbb E h_0(\tau)=\lambda(I-\mathbb E\tau).
+\end{equation}
+
+Use \(h_0(t)=0.2582\log t+0.3506(t-1)\), \(\lambda=0.288\), \(d_0=0.1782\), \(\epsilon=0.2005\). For \(a_1=0.2582,\ b_1=0.3506\) we have \(\theta(t)=a_1^2+a_1b_1t+b_1^2t^2/3\). The scalar inequality is
+\begin{equation}\label{bA6}
+\epsilon+\log t-\theta(t)+2h_0(t)^2+d_0 g_0(t)
+       -(t^2-1)/6-2(t-1)/3>0.
+\end{equation}
+Concavity and \(g_0(1)=0\) give \(m_i\ge1\). From \eqref{bA5} and \(\log x\le x-1\),
+\[
+ \tfrac12\log D'_{ii}\le\log m_i+\frac{\omega_i[t^2]-m_i^2}{6m_i^2}
+ \le\omega_i[(t^2-1)/6+2(t-1)/3]-(m_i-1)^2/6.
+\]
+Average \eqref{bA6} and sum. By \eqref{bA3} the contribution \(2h_0^2-\theta\) is at most \(2\lambda^2\sum_i(m_i-1)^2\), with \(2\lambda^2<1/6\). Hadamard's inequality now proves \eqref{bA4}.
+
+For the finite check write \eqref{bA6} at \(t=e^x\) as \(p x^2+q x+r+(s x+v)e^x+w e^{2x}\). The verifier checks \(p,q,r,s,w,4s+v>0\), \(q-8p<0\) and \(v-3s<0\). For \(x\ge4\) all terms grouped this way are positive. For \(x\le-4\) drop the final term and use the endpoint lower bounds for the polynomial and linear-exponential term. On \([-4,4]\) the verifier uses endpoint values and an enclosure of the derivative times half the interval length. The resulting cover consists of 80 intervals.
+
+\paragraph{Passage to the cell.} Equation \eqref{bA4} passes to the uniform law on a centrally symmetric convex body by Gaussian convolution followed by a vanishing quadratic tilt. For the convolution the Hessian bounds before tilting follow as in Lemma~\ref{lift}. The densities are uniformly bounded for small Gaussian variance and have a common Gaussian upper tail outside twice a containing ball. This also dominates the entropy integrands using \(|p\log p|\le C\sqrt p\) on bounded density ranges. Thus for a body of volume one the geometric mean of the covariance eigenvalues is at most \(e^{2c_0-2}/(2\pi)\).
+
+Following \cite[Theorem~6.7]{rs}, maximize the mean squared distance among stable lattices in fixed rank. A proper tight section is handled by the sum bound and induction. Otherwise differentiation of the minimum under determinant-preserving shape changes, as in Lemma~\ref{lift}, shows the uniform Voronoi covariance is scalar. The geometric mean bound gives \eqref{b7} with \(B_*=\pi e^{2c_0-2}\). The same calculation covers the scalar covariance in rank one.
+
+\section{The conditional numerical input}\label{ap:long}
+Only the second row of Table~\ref{parameters} uses the stronger second moment. We describe which part of Laarhoven's argument the accompanying program checks.
+
+We use the scalar test in \cite[Lemma~18 and Section~6.4]{cover}. For \(c_0=0.688279\), \(\lambda=0.1154824\) and the same function \(h_0\) for every \(m>0\), there are \(a,d\in\mathbb R,p>0\) with
+\begin{equation}\label{bA7}
+c_0+\log t-\theta(t)+2h_0(t)^2-2\lambda^2(m-1)^2+a(t-m)+d g_0(t)
+       -p(2m^2+t^2)/6+\tfrac12\log p>0 .
+\end{equation}
+Use \(\omega_i\) at \(m_i\) and sum as before. Equations \eqref{bA3} and \eqref{bA5} imply
+\(nc_0+\mathbb E\log\det\tau\ge\sum_i(p_i D'_{ii}-\log p_i)/2\ge(n+\log\det D')/2\), giving \eqref{bA4}.
+
+The companion implementation includes the 31 knots and 19 parameter rows from the cited \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} source, rescaled to integers. With \(H(x)=h_0(e^x)\), \(b=H'\), \(J(x)=\theta(e^x)\), one has \(J'=b^2-J\). The derivative \(b\) is constant before \(-8\), linearly interpolated through \(9/20\), then exponential with exponent one. It is positive and nondecreasing. Since \(J(x)=\int_{-\infty}^x e^{u-x}b(u)^2\,du\le b(x)^2\), the four functions \(H,e^x,b,J\) are enclosed by their endpoint values. The test integrates on each piece with \(H(0)=0.0687220\). For \(m<0.9\) use the first row and concavity. Between rows the second derivative of the nonlinear interpolation terms \(-2\lambda^2(m-1)^2-am-pm^2/3+\log(p)/2\) is bounded above by the quantity below, where \(\Delta\) means final minus initial and \(i\) indexes the two endpoints.
+\[
+ -(4\lambda^2+2\min_i p_i/3)(\Delta m)^2-2\Delta a\,\Delta m
+ -\tfrac43\min_i(m_i\Delta p)\Delta m-\frac{(\Delta p)^2}{2\max_i p_i^2}.
+\]
+Subtract the positive part of this bound times \(x(1-x)/2\) from the interpolated margins for interpolation parameter \(x\in[0,1]\). For \(m\ge1.6\) take \(p=0.7,\ a=-2m/3-4\lambda^2(m-1),\ d=4\lambda(m-1)\). Complete the square with \(q=1+6\lambda^2\) and discard \(q(t-m-6\lambda g_0(t)/q)^2/3\). Only a positive coefficient of \(m^2\) remains, minimized at \(1.6\). The verifier bounds both tails of \(x=\log t\) outside \([-10,2]\) by derivative signs, rescaling at the upper end by \(e^{0.45-x}\). On each compact piece it uses the derivative sign or the endpoint and derivative test of \eqref{bA6}.
+
+\section{Scope of the calculations}\label{ap:checks}
+The companion program \texttt{verify.py} uses integer and rational arithmetic. In its real interval arithmetic the endpoints are multiples of \(10^{-32}\), with products and reciprocals rounded outwards. Square roots use integer square roots with one extra upper unit. For exponentials, halve the argument until its modulus is at most \(1/4\), use the polynomial through degree 24 with error at most \(3/(4^{25}25!)\), then square back. After reduction by powers of two, logarithms use \(2\operatorname{arctanh}(x)\) through degree 79 at \(0\le x\le1/3\), with the remaining terms bounded by \(2x^{81}/(81(1-x^2))\). Alternating bounds in Machin's identity enclose \(\pi\). For \(\Theta_{\Z}(\pi)\) the first omitted pair divided by one minus an upper bound for the subsequent ratios bounds the tail.
+
+The interval calculations cover the short scalar test, the finite-rank exclusions, the midpoint constants, the minimum thresholds and the rank cutoffs and the finite sampled moments. The optional interpolation in Appendix~\ref{ap:long} uses \(11\,842\) accepted intervals. The cyclic identity used to prove \eqref{bA3} is checked after clearing denominators by interpolation, with four distinct choices for each node and three coordinate choices for the function values. The polynomial obtained after multiplication by the Vandermonde is linear in those values and has degree at most three in each node.
+
+The rational identity leading to \eqref{c4} is checked at six integers from 2 to 7. After multiplication by \((x-1)(x+2)(2x+1)^2\) both sides have degree at most five. Other rational calculations include the rank-sixteen root counts, \eqref{rec}, the first sixteen signs, the 99 finite cases of Lemma~\ref{gap}, its contour constants and 179 strict type \(A\) tests. For the 99 comparisons the upper bound for \(t\) is computed on a finer grid of step \(10^{-124}\) using a lower bound for \(\pi\) and 141 terms of the positive exponential series before inversion. Powers of \(t\) are rounded upwards at each step.
+
+As a check of the two norm-eight fractions, let \(N\) be the odd neighbor and \(S(N)\) its shadow. Its even sublattice is \(M\) and its shadow is the union of the two even extensions minus \(M\). Up to degree \(2k\), the odd neighbor has only the constant term. Indeed all new vectors in this range have even norm by the translate calculation, so they lie in the other even extension. Use the standard shadow expansions \cite{shadow} with \(\Delta_8=\vartheta_2^4\vartheta_4^4/16\),
+\[
+ \theta_N=\sum_{j=0}^{3k} a_j\vartheta_3^{24k-8j}\Delta_8^j,\qquad
+ \theta_{S(N)}=\sum_{j=0}^{3k}a_j(-16)^{-j}
+             \vartheta_2^{24k-8j}\vartheta_4(q^2)^{8j}.
+\]
+The first expansion determines \(a_0,\ldots,a_{2k}\). The second gives \(a_{3k},\ldots,a_{2k}\) using the same two short coefficients as the cusp calculation, including \(2256\) or \(127800\). Thus \(a_{2k}\) is computed twice. The level-one basis gives the series of the other even extension. This recomputes the probabilities from \eqref{c1} without the Laurent subtraction.
+
+Finite examples test the Hermite calculation, volume weighting, parity, and gluing. The transport regularity, Haar lifts, variational arguments, modular transformations, estimates on infinite ranges and rank inductions are proved analytically.
+
+\newpage
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{bl} H.~J. Brascamp and E.~H. Lieb,
+On extensions of the Brunn--Minkowski and Prékopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation,
+\emph{J. Funct. Anal.} \textbf{22} (1976), no.~4, 366--389. \mbox{\doi{10.1016/0022-1236(76)90004-5}}.
+
+\bibitem{brenier} Y. Brenier, Polar factorization and monotone rearrangement of vector-valued functions, \emph{Comm. Pure Appl. Math.} \textbf{44} (1991), no.~4, 375--417. \doi{10.1002/cpa.3160440402}.
+
+\bibitem{reg} L.~A. Caffarelli, The regularity of mappings with a convex potential, \emph{J. Amer. Math. Soc.} \textbf{5} (1992), no.~1, 99--104. \doi{10.1090/S0894-0347-1992-1124980-8}.
+
+\bibitem{caff} L.~A. Caffarelli, Monotonicity properties of optimal transportation and the FKG and related inequalities, \emph{Comm. Math. Phys.} \textbf{214} (2000), no.~3, 547--563. Erratum, \textbf{225} (2002), no.~2, 449--450. \doi{10.1007/s002200000257}.
+
+\bibitem{cz} H. Cohn and Y. Zhao, Sphere packing bounds via spherical codes, \emph{Duke Math. J.} \textbf{163} (2014), no.~10, 1965--2002. \doi{10.1215/00127094-2738857}.
+
+\bibitem{cs} J.~H. Conway and N.~J.~A. Sloane, \emph{Sphere Packings, Lattices and Groups}, third ed., Grundlehren der mathematischen Wissenschaften 290, Springer, 1999. \doi{10.1007/978-1-4757-6568-7}.
+
+\bibitem{cf} D. Cordero-Erausquin and A. Figalli, Regularity of monotone transport maps between unbounded domains, \emph{Discrete and Continuous Dynamical Systems} \textbf{39} (2019), no.~12, 7101--7112. \doi{10.3934/dcds.2019297}.
+
+\bibitem{mod} F. Diamond and J. Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics 228, Springer, 2005. \doi{10.1007/978-0-387-27226-9}.
+
+\bibitem{gross} L. Gross, Logarithmic Sobolev inequalities, \emph{Amer. J. Math.} \textbf{97} (1975), no.~4, 1061--1083. \doi{10.2307/2373688}.
+
+\bibitem{heim} A. Heimendahl, A. Marafioti, A. Thiemeyer, F. Vallentin and M.~C. Zimmermann, Critical even unimodular lattices in the Gaussian core model, \emph{Int. Math. Res. Not. IMRN} \textbf{2023} (2023), no.~6, 5352--5396. \doi{10.1093/imrn/rnac164}.
+
+\bibitem{km} C. Kipp and E. Milman, A simple proof of the Slicing Theorem via Gaussian transport, preprint (2026). \arxiv{2611.41211}.
+
+\bibitem{kom} S.~D. Kominers, A sharp reverse Minkowski inequality for the Gaussian mass of integral unimodular lattices through rank \(32\), preprint (2026). \arxiv{2606.01347}.
+
+\bibitem{binary} S.~D. Kominers, Majorization and Gaussian-mass maximality for Construction-A lattices from binary self-dual codes, preprint (2026). \arxiv{2606.03482}.
+
+\bibitem{sie} S.~D. Kominers, On the degree-\(2\) Siegel theta series of extremal even unimodular lattices of ranks \(48\), \(72\), \(96\), and \(120\), preprint (2026). \arxiv{2606.08733}.
+
+\bibitem{kosters} M. Kosters, On the stable-lattice theta conjecture through dimension 26, preprint (2026). \hexpaper{2612.09220}{v2}.
+
+\bibitem{cover} T. Laarhoven, The integer lattice maximizes the covering radius, preprint (2026). \hexpaper{2612.01886}{v3}.
+
+\bibitem{count} T. Laarhoven, Counting short vectors in weakly stable lattices and the (non-)extremality of \(\Z^n\), preprint (2026). \hexpaper{2612.04503}{v1}.
+
+\bibitem{lam} T.~Y. Lam, \emph{Introduction to Quadratic Forms over Fields}, Graduate Studies in Mathematics 67, American Mathematical Society, 2005. \doi{10.1090/gsm/067}.
+
+\bibitem{lrr} B. Letwin, V. Reis and T. Rothvoss, Strongly log-concave measures and lattices, preprint (2026). \arxiv{2610.29238}.
+
+\bibitem{shadow} E.~M. Rains and N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices, \emph{J. Number Theory} \textbf{73} (1998), no.~2, 359--389. \doi{10.1006/jnth.1998.2306}.
+
+\bibitem{shift} O. Regev and N. Stephens-Davidowitz, An inequality for Gaussians on lattices, \emph{SIAM J. Discrete Math.} \textbf{31} (2017), no.~2, 749--757. \doi{10.1137/15M1052226}.
+
+\bibitem{rs} O. Regev and N. Stephens-Davidowitz, A reverse Minkowski theorem, \emph{Ann. of Math.} (2) \textbf{199} (2024), no.~1, 1--49. \doi{10.4007/annals.2024.199.1.1}.
+
+\bibitem{sds} M. Shi, X. Dai and P. Solé, Gaussian mass inequalities for lattices, preprint (2026). \arxiv{2611.19749}.
+
+\bibitem{wp} P. Wu and Q. Peng, Self-contained exact Gaussian mass maximality for stable lattices at logarithmic widths and through rank 26, preprint (2026). \doi{10.5281/zenodo.25381012}.
+
+\bibitem{zhou} Y. Zhou, Gaussian mass of weakly stable lattices through rank 75, preprint (2026). \href{https://aixiv.online/abs/2612.11860v1}{aiXiv 2612.11860}.
+\end{thebibliography}
+\end{document}
